@@ -328,31 +328,6 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
     </div>
     <div class="section"><div class="section-label">Fixed Monthly Expenses</div><div class="card"><div class="budget-list" id="fixed-list"></div><button class="add-line-btn" onclick="addLine('fixed-list','fixed-total')"><span class="plus">+</span> Add expense</button><div class="total-row"><span class="total-label">Total Fixed</span><span class="total-val" id="fixed-total">$0.00</span></div></div></div>
     <div class="section"><div class="section-label">Horse Budget · Monthly</div><div class="card"><div class="budget-list" id="horse-list"></div><button class="add-line-btn" onclick="addLine('horse-list','horse-total')"><span class="plus">+</span> Add item</button><div class="total-row"><span class="total-label">Horse Total</span><span class="total-val" id="horse-total">$0.00</span></div></div></div>
-    <div class="section">
-      <div class="section-label">Lesson Spending · This Month</div>
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
-          <div style="font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:700;color:var(--earth)">Monthly Lesson Total</div>
-          <span class="badge badge-amber" id="lesson-month-label">July 2026</span>
-        </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px dashed var(--border)">
-          <span style="color:var(--muted);font-size:15px">Laken lessons</span>
-          <span style="font-family:'DM Mono',monospace;font-size:15px;font-weight:500;color:var(--ink)" id="laken-count">0 lessons · $0</span>
-        </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px dashed var(--border)">
-          <span style="color:var(--muted);font-size:15px">Brooke lessons</span>
-          <span style="font-family:'DM Mono',monospace;font-size:15px;font-weight:500;color:var(--ink)" id="brooke-count">0 lessons · $0</span>
-        </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 0 4px;border-top:2px solid var(--border);margin-top:4px">
-          <span style="font-size:17px;font-weight:700;color:var(--ink)">Total Spent</span>
-          <span style="font-family:'DM Mono',monospace;font-size:19px;font-weight:500;color:var(--earth)" id="lesson-total-spent">$0</span>
-        </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
-          <div style="font-size:11px;color:var(--muted);font-family:'DM Mono',monospace;letter-spacing:0.06em">Based on riding log · Laken $50 · Brooke $95</div>
-          <button onclick="calcLessonTally()" style="background:none;border:1px solid var(--border);border-radius:6px;padding:3px 10px;cursor:pointer;font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);">↻ Refresh</button>
-        </div>
-      </div>
-    </div>
 
     <div class="section"><div class="section-label">Flexible Spending</div><div class="card"><div class="budget-list" id="flex-list"></div><button class="add-line-btn" onclick="addLine('flex-list','flex-total')"><span class="plus">+</span> Add category</button><div class="total-row"><span class="total-label">Total Flexible</span><span class="total-val" id="flex-total">$0.00</span></div></div></div>
     <div class="section">
