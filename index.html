@@ -866,31 +866,43 @@ checkPinUnlocked();
 
 // LESSON TALLY (private - command center only)
 async function calcLessonTally(){
-  const logData = await sbGet('riding_log');
-  if(!logData) return;
-  const now = new Date();
-  const year = now.getFullYear();
-  const month = now.getMonth();
-  const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-  document.getElementById('lesson-month-label').textContent = months[month] + ' ' + year;
-  let laken = 0, brooke = 0;
-  const daysInMonth = new Date(year, month+1, 0).getDate();
-  for(let d=1;d<=daysInMonth;d++){
-    const key = year+'-'+String(month+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
-    const entry = logData[key];
-    if(!entry) continue;
-    if(entry.type === 'lesson-l') laken++;
-    if(entry.type === 'lesson-b') brooke++;
-  }
-  document.getElementById('laken-count').textContent = laken+' lesson'+(laken!==1?'s':'')+' · $'+(laken*50);
-  document.getElementById('brooke-count').textContent = brooke+' lesson'+(brooke!==1?'s':'')+' · $'+(brooke*95);
-  document.getElementById('lesson-total-spent').textContent = '$'+(laken*50 + brooke*95);
+  try {
+    const logData = await sbGet('riding_log');
+    const el_laken = document.getElementById('laken-count');
+    const el_brooke = document.getElementById('brooke-count');
+    const el_total = document.getElementById('lesson-total-spent');
+    const el_month = document.getElementById('lesson-month-label');
+    if(!el_laken) return; // element not in DOM yet
+    if(!logData){ 
+      el_laken.textContent = '0 lessons · $0';
+      el_brooke.textContent = '0 lessons · $0';
+      el_total.textContent = '$0';
+      return; 
+    }
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = now.getMonth();
+    const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    if(el_month) el_month.textContent = months[month] + ' ' + year;
+    let laken = 0, brooke = 0;
+    const daysInMonth = new Date(year, month+1, 0).getDate();
+    for(let d=1;d<=daysInMonth;d++){
+      const key = year+'-'+String(month+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+      const entry = logData[key];
+      if(!entry) continue;
+      if(entry.type === 'lesson-l') laken++;
+      if(entry.type === 'lesson-b') brooke++;
+    }
+    el_laken.textContent = laken+' lesson'+(laken!==1?'s':'')+' · $'+(laken*50);
+    el_brooke.textContent = brooke+' lesson'+(brooke!==1?'s':'')+' · $'+(brooke*95);
+    el_total.textContent = '$'+(laken*50 + brooke*95);
+  } catch(e) { console.error('Lesson tally error:', e); }
 }
 
 // INIT
 initWeek();
-calcLessonTally();
 loadLog();
+setTimeout(calcLessonTally, 800); // delay so Supabase data is ready
 loadShowSavings();
 loadChecklist();
 loadTherapy();
