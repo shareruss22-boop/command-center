@@ -347,7 +347,10 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
           <span style="font-size:17px;font-weight:700;color:var(--ink)">Total Spent</span>
           <span style="font-family:'DM Mono',monospace;font-size:19px;font-weight:500;color:var(--earth)" id="lesson-total-spent">$0</span>
         </div>
-        <div style="font-size:11px;color:var(--muted);font-family:'DM Mono',monospace;margin-top:10px;text-align:right;letter-spacing:0.06em">Based on riding log · Laken $50 · Brooke $95</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
+          <div style="font-size:11px;color:var(--muted);font-family:'DM Mono',monospace;letter-spacing:0.06em">Based on riding log · Laken $50 · Brooke $95</div>
+          <button onclick="calcLessonTally()" style="background:none;border:1px solid var(--border);border-radius:6px;padding:3px 10px;cursor:pointer;font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);">↻ Refresh</button>
+        </div>
       </div>
     </div>
 
@@ -630,7 +633,7 @@ let logData={};
 let currentYear=2026;
 let currentMonth=6; // 0-indexed, 6=July
 let currentWeekStart=null;
-const today=new Date(2026,6,4); // July 4 2026
+const today=new Date(); today.setHours(0,0,0,0); // real current date
 
 const TYPES={
   'lesson-l':{label:'Lesson · Laken',pill:'pill-lesson-l',short:'Laken'},
@@ -902,7 +905,7 @@ async function calcLessonTally(){
 // INIT
 initWeek();
 loadLog();
-setTimeout(calcLessonTally, 800); // delay so Supabase data is ready
+setTimeout(calcLessonTally, 1200); // delay so Supabase data is ready
 loadShowSavings();
 loadChecklist();
 loadTherapy();
