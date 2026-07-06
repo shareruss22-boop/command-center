@@ -6,29 +6,16 @@
 <title>Shariti's Command Center 🌙</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Mono:wght@400;500&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root {
-  --cream:#F5F0E8; --warm-white:#FAF7F2; --parchment:#EDE5D8;
-  --hay:#C8A96E; --hay-light:#E8D5A8; --hay-dark:#8B6F3E;
-  --earth:#5C4A32; --forest:#3D5A3E; --forest-light:#5C7D5E;
-  --forest-muted:#8AAD8B; --forest-pale:#EEF5EE;
-  --rust:#B85C38; --rust-light:#F2DDD6;
-  --sage:#7A9E7E; --dark-sage:#4A7A50; --sage-pale:#EEF5EE;
-  --ink:#2A2118; --muted:#6A5C50; --border:#DDD4C4;
-  --shadow:rgba(42,33,24,0.09);
-}
+:root{--cream:#F5F0E8;--warm-white:#FAF7F2;--parchment:#EDE5D8;--hay:#C8A96E;--hay-light:#E8D5A8;--hay-dark:#8B6F3E;--earth:#5C4A32;--forest:#3D5A3E;--forest-light:#5C7D5E;--forest-muted:#8AAD8B;--forest-pale:#EEF5EE;--rust:#B85C38;--rust-light:#F2DDD6;--sage:#7A9E7E;--dark-sage:#4A7A50;--ink:#2A2118;--muted:#6A5C50;--border:#DDD4C4;--shadow:rgba(42,33,24,0.09)}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
 body{background:var(--cream);font-family:'Jost',sans-serif;color:var(--ink);min-height:100vh;font-size:16px}
 body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:0}
-
 .page{display:none;min-height:100vh;position:relative;z-index:1}
 .page.active{display:block;animation:fadeIn 0.3s ease}
 @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-
 .back-btn{display:flex;align-items:center;gap:8px;padding:14px 20px;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);cursor:pointer;border:none;background:rgba(245,240,232,0.93);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);width:100%;position:sticky;top:0;z-index:50;font-weight:500}
 .back-btn:hover{color:var(--earth)}
-
-/* HOME */
 #home{display:flex;flex-direction:column;min-height:100vh;padding:0 0 60px}
 .home-hero{padding:64px 24px 40px;text-align:center;animation:fadeIn 0.6s ease}
 .home-eyebrow{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.25em;text-transform:uppercase;color:var(--hay-dark);margin-bottom:16px;font-weight:500}
@@ -45,33 +32,26 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 .home-card-sub{font-size:14px;color:var(--muted);font-weight:300;line-height:1.5}
 .home-card-arrow{font-size:22px;color:var(--forest-muted);flex-shrink:0}
 .home-card.finance{border-left:4px solid var(--hay)}
-.home-card.gypsy{border-left:4px solid var(--forest-muted)}
-.home-card.therapy{border-left:4px solid var(--sage)}
+.home-card.horse{border-left:4px solid var(--forest-muted)}
 .home-card.admin{border-left:4px solid var(--rust)}
-.home-date{text-align:center;margin-top:32px;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.12em;color:var(--muted);opacity:0.55}
-.d1{animation-delay:0.05s}.d2{animation-delay:0.12s}.d3{animation-delay:0.19s}.d4{animation-delay:0.26s}.d5{animation-delay:0.33s}
-
-/* PAGE HEADER */
+.home-date{text-align:center;margin-top:24px;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.12em;color:var(--muted);opacity:0.55}
+.therapy-link{text-align:center;margin-top:20px;padding-bottom:8px}
+.therapy-link a{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);text-decoration:none;opacity:0.5;transition:opacity 0.2s;padding:8px 16px;border:1px solid var(--border);border-radius:20px}
+.therapy-link a:hover{opacity:1;color:var(--dark-sage);border-color:var(--sage)}
+.d1{animation-delay:0.05s}.d2{animation-delay:0.12s}.d3{animation-delay:0.19s}
 .page-header{padding:32px 24px 24px;border-bottom:1px solid var(--border);background:var(--warm-white)}
 .page-eyebrow{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--hay-dark);margin-bottom:8px;font-weight:500}
 .page-title{font-family:'Cormorant Garamond',serif;font-size:clamp(34px,7vw,50px);font-weight:600;color:var(--earth);line-height:1.05}
 .page-title em{color:var(--forest);font-style:italic}
-
 .content{max-width:680px;margin:0 auto;padding:24px 20px 80px}
 .section{margin-bottom:36px}
 .section-label{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--hay-dark);margin-bottom:14px;font-weight:500}
-
-.card{background:var(--warm-white);border:1px solid var(--border);border-radius:16px;padding:20px 22px;margin-bottom:14px;box-shadow:0 2px 16px var(--shadow);animation:fadeIn 0.4s ease both}
+.card{background:var(--warm-white);border:1px solid var(--border);border-radius:16px;padding:20px 22px;margin-bottom:14px;box-shadow:0 2px 16px var(--shadow)}
 .card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
 .card-title{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:700;color:var(--earth)}
 .badge{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;padding:4px 10px;border-radius:20px;font-weight:500}
 .badge-green{background:#D6E8D6;color:var(--forest)}
 .badge-amber{background:#F0E4C8;color:var(--hay-dark)}
-.badge-rust{background:#F2DDD6;color:var(--rust)}
-.badge-moon{background:#EDE5D8;color:var(--earth)}
-.badge-sage{background:rgba(122,158,126,0.2);color:var(--dark-sage)}
-
-/* EDITABLE BUDGET */
 .budget-list{display:flex;flex-direction:column}
 .budget-line{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px dashed var(--border)}
 .budget-line:last-child{border-bottom:none}
@@ -79,36 +59,27 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 .budget-label-input{font-size:16px;font-weight:500;color:var(--ink);background:transparent;border:none;outline:none;font-family:'Jost',sans-serif;width:100%;padding:2px 0}
 .budget-label-input:focus{background:var(--parchment);border-radius:6px;padding:2px 8px}
 .budget-note-input{font-size:12px;color:var(--muted);font-style:italic;background:transparent;border:none;outline:none;font-family:'Jost',sans-serif;width:100%}
-.budget-note-input:focus{background:var(--parchment);border-radius:4px;padding:1px 6px}
 .budget-note-input::placeholder{color:var(--border)}
 .budget-amount-input{font-family:'DM Mono',monospace;font-size:16px;font-weight:500;color:var(--forest);background:transparent;border:none;outline:none;text-align:right;width:88px}
 .budget-amount-input:focus{background:var(--forest-pale);border-radius:6px;padding:2px 6px}
 .delete-btn{width:30px;height:30px;border-radius:50%;background:none;border:none;cursor:pointer;color:var(--muted);font-size:18px;display:flex;align-items:center;justify-content:center;transition:all 0.15s;flex-shrink:0}
 .delete-btn:hover{background:var(--rust-light);color:var(--rust)}
 .add-line-btn{display:flex;align-items:center;gap:8px;padding:10px 4px;cursor:pointer;font-size:15px;font-weight:500;color:var(--forest);background:none;border:none;font-family:'Jost',sans-serif;margin-top:8px;width:100%}
-.add-line-btn:hover{color:var(--forest-light)}
 .add-line-btn .plus{font-size:22px;font-weight:300}
 .total-row{display:flex;justify-content:space-between;align-items:center;padding:14px 0 4px;border-top:2px solid var(--border);margin-top:8px}
 .total-label{font-size:17px;font-weight:700;color:var(--ink)}
 .total-val{font-family:'DM Mono',monospace;font-size:19px;font-weight:500;color:var(--earth)}
-
-/* CALLOUTS */
 .callout{border-radius:16px;padding:20px 22px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:16px;box-shadow:0 2px 16px var(--shadow)}
 .callout-green{background:linear-gradient(135deg,#EAF4EB,#D8EDDA);border:1px solid #B5D9B8}
-.callout-amber{background:linear-gradient(135deg,#F5EDD8,#EDE0C4);border:1px solid #D9C49A}
 .callout-moon{background:linear-gradient(135deg,#F0EBE0,#E8DFD0);border:1px solid var(--border)}
 .callout-text{font-size:14px;line-height:1.6}
 .callout-text.green{color:var(--forest)}
-.callout-text.amber{color:var(--hay-dark)}
 .callout-text.moon{color:var(--earth)}
 .callout-text strong{font-family:'Cormorant Garamond',serif;font-size:19px;display:block;margin-bottom:2px;font-weight:700}
 .callout-amount{font-family:'DM Mono',monospace;font-size:28px;font-weight:500;white-space:nowrap;text-align:right;line-height:1.1}
 .callout-amount.green{color:var(--forest)}
-.callout-amount.amber{color:var(--hay-dark)}
 .callout-amount.moon{color:var(--earth)}
 .callout-amount small{font-size:12px;opacity:0.65;display:block}
-
-/* INCOME BAR */
 .income-card{background:var(--warm-white);border:1px solid var(--border);border-radius:16px;padding:20px 22px;margin-bottom:14px;box-shadow:0 2px 16px var(--shadow)}
 .income-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
 .income-lbl{font-family:'Cormorant Garamond',serif;font-size:19px;color:var(--earth);font-weight:600}
@@ -118,83 +89,37 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 .bar-legend{display:flex;gap:14px;flex-wrap:wrap}
 .legend-item{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);font-family:'DM Mono',monospace}
 .legend-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
-
-/* SEASON TABS */
-.season-tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
-.season-tab{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;padding:8px 14px;border-radius:20px;cursor:pointer;border:1px solid var(--border);background:var(--cream);color:var(--muted);transition:all 0.2s;font-weight:500}
-.season-tab.active{background:var(--forest);color:#fff;border-color:var(--forest)}
-.season-panel{display:none}
-.season-panel.active{display:block}
-
-/* SAVINGS */
 .savings-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
 .savings-item{background:var(--cream);border-radius:12px;padding:16px;border:1px solid var(--border)}
 .savings-icon{font-size:22px;margin-bottom:8px}
-.savings-name{font-size:13px;color:var(--muted);margin-bottom:4px;font-weight:400}
+.savings-name{font-size:13px;color:var(--muted);margin-bottom:4px}
 .savings-amt{font-family:'DM Mono',monospace;font-size:20px;color:var(--forest);font-weight:500}
 .savings-note{font-size:12px;color:var(--muted);margin-top:4px}
-
-/* GYPSY */
-.gypsy-hero{background:linear-gradient(150deg,#EEF5EE,var(--warm-white));border:1.5px solid var(--forest-muted);border-radius:16px;padding:26px 22px;margin-bottom:14px;box-shadow:0 2px 16px var(--shadow)}
-.gypsy-tag{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--forest);background:#D6E8D6;display:inline-block;padding:4px 12px;border-radius:20px;margin-bottom:14px;font-weight:500}
-.gypsy-name{font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:700;color:var(--earth);margin-bottom:4px}
-.gypsy-sub{font-size:15px;color:var(--muted);margin-bottom:22px;font-weight:300}
-.gypsy-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.stat-item{background:var(--cream);border-radius:10px;padding:14px;border:1px solid var(--border);text-align:center}
-.stat-val{font-family:'DM Mono',monospace;font-size:20px;color:var(--forest);font-weight:500;display:block}
-.stat-lbl{font-size:12px;color:var(--muted);margin-top:4px}
-
-.care-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
-.care-item{background:var(--warm-white);border:1px solid var(--border);border-radius:12px;padding:16px;box-shadow:0 2px 8px var(--shadow)}
-.care-role{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--hay-dark);margin-bottom:6px;font-weight:500}
-.care-name{font-size:15px;font-weight:600;color:var(--ink);margin-bottom:4px}
-.care-detail{font-size:13px;color:var(--muted);line-height:1.6}
-
-.diet-tbd{background:linear-gradient(135deg,#F5EDD8,#EDE0C4);border:1px solid #D9C49A;border-radius:16px;padding:28px 22px;text-align:center;margin-bottom:14px}
-.diet-tbd-icon{font-size:36px;margin-bottom:12px}
-.diet-tbd-title{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--earth);margin-bottom:8px;font-weight:700}
-.diet-tbd-text{font-size:14px;color:var(--hay-dark);line-height:1.7}
-
-.protocol-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.protocol-item{background:var(--cream);border-radius:10px;padding:14px;border:1px solid var(--border);text-align:center}
-.protocol-val{font-family:'DM Mono',monospace;font-size:18px;color:var(--forest);font-weight:500;margin-bottom:4px}
-.protocol-lbl{font-size:12px;color:var(--muted)}
-
-.deworm-list{display:flex;flex-direction:column;gap:10px}
-.deworm-item{display:flex;align-items:center;gap:14px;background:var(--warm-white);border:1px solid var(--border);border-radius:12px;padding:16px;cursor:pointer;transition:all 0.2s;box-shadow:0 2px 8px var(--shadow)}
-.deworm-item:hover{border-color:var(--forest-muted)}
-.deworm-item.checked{background:var(--forest-pale);border-color:var(--forest-muted)}
-.deworm-checkbox{width:26px;height:26px;border-radius:50%;border:2px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all 0.2s;font-size:13px;font-weight:600}
-.deworm-item.checked .deworm-checkbox{background:var(--forest);border-color:var(--forest);color:#fff}
-.deworm-label{font-size:16px;font-weight:500;color:var(--ink);flex:1}
-.deworm-item.checked .deworm-label{color:var(--forest)}
-.deworm-date{font-family:'DM Mono',monospace;font-size:12px;color:var(--muted)}
-.deworm-item.checked .deworm-date{color:var(--forest-muted)}
-
-.vet-list{display:flex;flex-direction:column;gap:10px}
-.vet-item{display:flex;align-items:center;gap:14px;background:var(--warm-white);border:1px solid var(--border);border-radius:12px;padding:16px;box-shadow:0 2px 8px var(--shadow)}
-.vet-item.done{opacity:0.6}
-.vet-month{font-family:'DM Mono',monospace;font-size:12px;font-weight:500;color:var(--forest);min-width:36px;text-align:center;line-height:1.3;text-transform:uppercase}
-.vet-divider{width:1px;height:36px;background:var(--border);flex-shrink:0}
-.vet-content{flex:1}
-.vet-title{font-size:15px;font-weight:600;color:var(--ink);margin-bottom:3px}
-.vet-detail{font-size:13px;color:var(--muted);line-height:1.5}
-.vet-cost{font-family:'DM Mono',monospace;font-size:13px;color:var(--forest);font-weight:500;white-space:nowrap}
-
-/* SHOW NAMES — selectable */
-.show-names{display:flex;flex-direction:column;gap:10px}
-.show-name-item{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--cream);border-radius:12px;border:1.5px solid var(--border);font-family:'Cormorant Garamond',serif;font-size:21px;color:var(--earth);font-style:italic;cursor:pointer;transition:all 0.2s;justify-content:space-between}
-.show-name-item:hover{border-color:var(--forest-muted);background:var(--forest-pale)}
-.show-name-item.selected{background:linear-gradient(135deg,#EEF5EE,#D6E8D6);border-color:var(--forest);color:var(--forest)}
-.show-name-left{display:flex;align-items:center;gap:12px}
-.show-name-star{font-style:normal;font-size:16px}
-.show-name-item.selected .show-name-star{color:var(--forest)}
-.show-name-item:not(.selected) .show-name-star{color:var(--hay)}
-.vote-badge{font-family:'DM Mono',monospace;font-size:11px;font-style:normal;padding:3px 8px;border-radius:20px;background:var(--forest);color:#fff;opacity:0;transition:opacity 0.2s}
-.show-name-item.selected .vote-badge{opacity:1}
-.show-name-hint{font-size:12px;color:var(--muted);font-style:normal;font-family:'DM Mono',monospace;letter-spacing:0.05em;margin-bottom:10px}
-
-/* ADMIN */
+.show-tracker{display:flex;flex-direction:column;gap:16px}
+.show-item{background:var(--cream);border-radius:12px;padding:18px;border:1px solid var(--border)}
+.show-item-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px}
+.show-item-name{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:700;color:var(--earth);margin-bottom:2px}
+.show-item-date{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:0.08em}
+.show-item-target{font-family:'DM Mono',monospace;font-size:13px;color:var(--forest);font-weight:500;text-align:right}
+.show-item-target small{display:block;font-size:10px;color:var(--muted)}
+.progress-track{background:var(--border);border-radius:99px;height:10px;overflow:hidden;margin-bottom:8px}
+.progress-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--hay),var(--forest-muted));transition:width 0.8s ease}
+.progress-labels{display:flex;justify-content:space-between;font-family:'DM Mono',monospace;font-size:11px;color:var(--muted)}
+.progress-saved{color:var(--forest);font-weight:500}
+.show-add-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;background:none;border:1px dashed var(--border);border-radius:8px;padding:8px 6px;cursor:pointer;font-size:13px;color:var(--forest);font-family:'Jost',sans-serif;font-weight:500;transition:all 0.2s}
+.show-add-btn:hover{border-color:var(--forest);background:var(--forest-pale)}
+.checklist{display:flex;flex-direction:column;gap:8px}
+.check-item{display:flex;align-items:flex-start;gap:12px;padding:13px 16px;background:var(--cream);border-radius:12px;border:1px solid var(--border);cursor:pointer;transition:all 0.2s}
+.check-item:hover{border-color:var(--forest-muted)}
+.check-item.done{background:var(--forest-pale);border-color:var(--forest-muted)}
+.check-box{width:22px;height:22px;min-width:22px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;transition:all 0.2s;font-size:12px;font-weight:700;margin-top:1px}
+.check-item.done .check-box{background:var(--forest);border-color:var(--forest);color:#fff}
+.check-content{flex:1}
+.check-label{font-size:15px;font-weight:500;color:var(--ink);line-height:1.4}
+.check-item.done .check-label{color:var(--forest);text-decoration:line-through;text-decoration-color:var(--forest-muted)}
+.check-note{font-size:12px;color:var(--muted);margin-top:2px;font-style:italic}
+.check-urgent{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;padding:2px 8px;border-radius:10px;background:#F0E4C8;color:var(--hay-dark);margin-left:8px;font-style:normal;vertical-align:middle}
+.sync-status{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:0.08em;text-align:right;margin-bottom:8px;opacity:0.7;min-height:14px}
 .bill-list{display:flex;flex-direction:column;gap:8px}
 .bill-item{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:var(--cream);border-radius:12px;border:1px solid var(--border);flex-wrap:wrap;gap:8px}
 .bill-name{font-size:15px;color:var(--ink);font-weight:400}
@@ -203,37 +128,80 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 .bill-flag{font-size:11px;padding:3px 10px;border-radius:10px;font-family:'DM Mono',monospace;letter-spacing:0.08em;font-weight:500}
 .flag-amber{background:#F0E4C8;color:var(--hay-dark)}
 .flag-rust{background:#F2DDD6;color:var(--rust)}
-
-/* BOXES */
 .info-box{background:#EFF6EF;border:1px solid #B5D9B8;border-radius:10px;padding:12px 14px;font-size:13px;color:var(--forest);margin-top:12px;display:flex;gap:8px;align-items:flex-start;line-height:1.6}
-.warn-box{background:#FBF0EC;border:1px solid #F2C8BC;border-radius:10px;padding:12px 14px;font-size:13px;color:var(--rust);margin-top:12px;display:flex;gap:8px;align-items:flex-start;line-height:1.6}
 
-/* ═══════════════════════════════
-   THERAPY PAGE
-═══════════════════════════════ */
+/* RIDING LOG */
+.month-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.month-nav-btn{background:none;border:1px solid var(--border);border-radius:8px;padding:6px 14px;cursor:pointer;font-family:'DM Mono',monospace;font-size:12px;color:var(--muted);transition:all 0.2s}
+.month-nav-btn:hover{border-color:var(--forest);color:var(--forest)}
+.month-title{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--earth)}
+.month-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.summary-stat{background:var(--cream);border-radius:10px;padding:12px 8px;border:1px solid var(--border);text-align:center}
+.summary-val{font-family:'DM Mono',monospace;font-size:22px;color:var(--forest);font-weight:500;display:block}
+.summary-lbl{font-size:11px;color:var(--muted);margin-top:2px}
+.week-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.week-nav-btn{background:none;border:1px solid var(--border);border-radius:6px;padding:4px 10px;cursor:pointer;font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);transition:all 0.2s}
+.week-nav-btn:hover{border-color:var(--forest);color:var(--forest)}
+.week-label{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:0.06em}
+.week-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:8px}
+.day-cell{border-radius:10px;padding:7px 4px;border:1px solid var(--border);cursor:pointer;transition:all 0.2s;min-height:72px;display:flex;flex-direction:column;gap:3px;background:var(--warm-white)}
+.day-cell:hover:not(.future){border-color:var(--forest-muted);background:var(--forest-pale)}
+.day-cell.today{border-color:var(--hay)!important;background:rgba(200,169,110,0.06)}
+.day-cell.future{opacity:0.35;cursor:default;pointer-events:none;background:var(--cream)}
+.day-header{display:flex;flex-direction:column;align-items:center;gap:1px;margin-bottom:4px}
+.day-dow{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted)}
+.day-num{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);font-weight:500}
+.day-cell.today .day-num{color:var(--hay-dark);font-weight:700}
+.day-type-pill{font-size:8px;font-weight:600;border-radius:4px;padding:2px 4px;text-align:center;line-height:1.3;margin-bottom:2px}
+.pill-lesson-l{background:#D6E8D6;color:var(--forest)}
+.pill-lesson-b{background:rgba(107,63,160,0.15);color:#6B3FA0}
+.pill-jump{background:#F0E4C8;color:var(--hay-dark)}
+.pill-flat{background:#EDE5D8;color:var(--earth)}
+.pill-grid{background:rgba(122,158,126,0.2);color:var(--dark-sage)}
+.pill-ground{background:#F2DDD6;color:var(--rust)}
+.pill-hack{background:rgba(200,169,110,0.15);color:var(--hay-dark)}
+.pill-darian{background:rgba(107,63,160,0.12);color:#6B3FA0}
+.pill-rest{color:var(--border);font-size:8px;text-align:center}
+.day-note-preview{font-size:8px;color:var(--muted);line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+
+/* Modal */
+.log-modal-overlay{position:fixed;inset:0;background:rgba(42,33,24,0.5);z-index:200;display:none;align-items:flex-end;justify-content:center}
+.log-modal-overlay.open{display:flex;animation:slideUp 0.25s ease}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.log-modal{background:var(--warm-white);border-radius:20px 20px 0 0;padding:24px 20px 40px;width:100%;max-width:540px;max-height:85vh;overflow-y:auto}
+.modal-handle{width:36px;height:4px;background:var(--border);border-radius:99px;margin:0 auto 20px}
+.modal-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--earth);margin-bottom:4px}
+.modal-date-lbl{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);margin-bottom:20px;letter-spacing:0.08em}
+.type-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.type-btn{padding:10px 6px;border-radius:10px;border:1.5px solid var(--border);cursor:pointer;font-size:12px;font-weight:600;text-align:center;transition:all 0.2s;background:var(--cream);color:var(--ink);font-family:'Jost',sans-serif}
+.type-btn:hover{border-color:var(--forest-muted)}
+.type-btn.sel{border-color:var(--forest);background:var(--forest-pale);color:var(--forest)}
+.modal-label{font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px;font-family:'DM Mono',monospace;letter-spacing:0.08em;text-transform:uppercase;font-size:10px}
+.modal-notes{width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:10px;font-family:'Jost',sans-serif;font-size:14px;color:var(--ink);background:var(--cream);outline:none;resize:vertical;min-height:80px;margin-bottom:16px}
+.modal-notes:focus{border-color:var(--forest-muted);background:var(--warm-white)}
+.modal-actions{display:flex;gap:8px}
+.modal-save{flex:1;padding:13px;background:var(--forest);color:#fff;border:none;border-radius:10px;cursor:pointer;font-family:'Jost',sans-serif;font-size:15px;font-weight:600;transition:all 0.2s}
+.modal-save:hover{background:var(--forest-light)}
+.modal-clear{padding:13px 16px;background:none;border:1px solid var(--border);border-radius:10px;cursor:pointer;font-family:'Jost',sans-serif;font-size:13px;color:var(--muted);transition:all 0.2s}
+.modal-clear:hover{border-color:var(--rust);color:var(--rust)}
+.modal-cancel{padding:13px 16px;background:none;border:1px solid var(--border);border-radius:10px;cursor:pointer;font-family:'Jost',sans-serif;font-size:13px;color:var(--muted)}
+
+/* Therapy */
 .therapy-hero{background:linear-gradient(150deg,rgba(122,158,126,0.15),var(--warm-white));border:1.5px solid var(--sage);border-radius:16px;padding:26px 22px;margin-bottom:14px;box-shadow:0 2px 16px var(--shadow)}
 .therapy-tag{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--dark-sage);background:rgba(122,158,126,0.2);display:inline-block;padding:4px 12px;border-radius:20px;margin-bottom:14px;font-weight:500}
-.therapy-title{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:700;color:var(--earth);margin-bottom:6px}
-.therapy-sub{font-size:14px;color:var(--muted);line-height:1.6;margin-bottom:20px}
-
 .therapy-progress-wrap{background:var(--parchment);border-radius:99px;height:8px;overflow:hidden;margin-bottom:8px;border:1px solid var(--border)}
 .therapy-progress-fill{height:100%;background:linear-gradient(90deg,var(--hay),var(--dark-sage));border-radius:99px;transition:width 0.5s ease;width:0%}
 .therapy-progress-label{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:0.08em}
-
-/* Phase */
 .phase-block{margin-bottom:36px;position:relative}
 .phase-block:not(:last-child)::after{content:'';position:absolute;left:17px;top:52px;width:1px;height:calc(100% - 20px);background:linear-gradient(to bottom,var(--border),transparent)}
-
-.phase-header-row{display:flex;align-items:center;gap:14px;margin-bottom:16px;cursor:pointer;user-select:none}
+.phase-header-row{display:flex;align-items:center;gap:14px;margin-bottom:16px}
 .phase-marker{width:36px;height:36px;min-width:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:700;border:1.5px solid var(--border);color:var(--muted);background:var(--warm-white);transition:all 0.3s}
 .phase-block.all-done .phase-marker{background:var(--dark-sage);border-color:var(--dark-sage);color:#fff}
 .phase-info-wrap{flex:1}
 .phase-timeline-lbl{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--hay-dark);margin-bottom:2px;font-weight:500}
 .phase-title-txt{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:700;color:var(--earth)}
 .phase-count-badge{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted)}
-
-/* Therapy items */
-.therapy-items{padding-left:50px;display:flex;flex-direction:column;gap:0}
+.therapy-items{padding-left:50px;display:flex;flex-direction:column}
 .therapy-item{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px dashed var(--border);cursor:pointer;transition:all 0.2s}
 .therapy-item:last-child{border-bottom:none}
 .therapy-item:hover{padding-left:4px}
@@ -241,35 +209,81 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 .therapy-item.done .therapy-check{background:var(--dark-sage);border-color:var(--dark-sage)}
 .therapy-item.done .therapy-check::after{content:'✓';color:#fff;font-size:11px;font-weight:700}
 .therapy-item-content{flex:1}
-.therapy-item-label{font-size:15px;font-weight:500;color:var(--ink);line-height:1.5;transition:all 0.2s}
+.therapy-item-label{font-size:15px;font-weight:500;color:var(--ink);line-height:1.5}
 .therapy-item.done .therapy-item-label{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--hay)}
 .therapy-item-note{font-size:12px;color:var(--muted);margin-top:3px;font-style:italic;line-height:1.5}
 .therapy-tag-pill{display:inline-block;font-size:10px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;padding:2px 8px;border-radius:4px;margin-left:8px;vertical-align:middle;font-style:normal;font-family:'DM Mono',monospace}
 .tag-free{background:rgba(122,158,126,0.15);color:var(--dark-sage)}
 .tag-paid{background:rgba(184,147,90,0.15);color:var(--hay-dark)}
 .tag-key{background:rgba(92,74,50,0.08);color:var(--earth)}
-
 .reset-btn{background:none;border:1px solid var(--border);color:var(--muted);padding:8px 20px;border-radius:8px;cursor:pointer;font-family:'DM Mono',monospace;font-size:11px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;transition:all 0.2s;margin-top:4px}
 .reset-btn:hover{border-color:var(--hay);color:var(--earth)}
-
 .therapy-quote{text-align:center;padding:24px;background:var(--warm-white);border:1px solid var(--border);border-radius:16px;margin-top:8px}
 .therapy-quote p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:17px;color:var(--muted);line-height:1.8}
-
-/* FOOTER */
 .footer{text-align:center;padding:28px;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.12em;color:var(--muted);opacity:0.5}
-
-/* SUPABASE STATUS */
-.sync-status{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:0.08em;text-align:right;margin-bottom:8px;opacity:0.7}
-
-@media(max-width:480px){
-  .savings-grid{grid-template-columns:1fr}
-  .care-grid{grid-template-columns:1fr}
-  .gypsy-stats{grid-template-columns:1fr 1fr}
-  .protocol-grid{grid-template-columns:1fr 1fr}
-}
+/* MONTH GRID */
+.month-grid-wrap{display:none}
+.month-dow-row{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:4px}
+.month-dow-hdr{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);text-align:center;padding-bottom:4px}
+.month-cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.month-day-cell{border-radius:8px;padding:5px 3px;border:1px solid var(--border);cursor:pointer;transition:all 0.2s;min-height:52px;display:flex;flex-direction:column;gap:2px;background:var(--warm-white)}
+.month-day-cell:hover:not(.future):not(.other-month){border-color:var(--forest-muted);background:var(--forest-pale)}
+.month-day-cell.today{border-color:var(--hay)!important;background:rgba(200,169,110,0.06)}
+.month-day-cell.future{opacity:0.3;cursor:default;pointer-events:none;background:var(--cream)}
+.month-day-cell.other-month{opacity:0.25;cursor:default;pointer-events:none;background:var(--cream)}
+.month-day-num{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);text-align:center;font-weight:500}
+.month-day-cell.today .month-day-num{color:var(--hay-dark);font-weight:700}
+.month-day-pill{font-size:7px;font-weight:700;border-radius:3px;padding:1px 3px;text-align:center;line-height:1.3}
+@media(max-width:480px){.savings-grid{grid-template-columns:1fr}.month-summary{grid-template-columns:repeat(3,1fr)}}
+.pin-screen{position:fixed;inset:0;background:var(--cream);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 24px;animation:fadeIn 0.4s ease}
+.pin-screen.hidden{display:none}
+.pin-eyebrow{font-family:"DM Mono",monospace;font-size:10px;letter-spacing:0.25em;text-transform:uppercase;color:var(--hay-dark);margin-bottom:16px;font-weight:500}
+.pin-title{font-family:"Cormorant Garamond",serif;font-size:clamp(36px,8vw,52px);color:var(--earth);font-weight:400;margin-bottom:8px;line-height:1.1;text-align:center}
+.pin-title em{color:var(--forest);font-style:italic}
+.pin-sub{font-size:14px;color:var(--muted);margin-bottom:48px;font-weight:300;text-align:center}
+.pin-dots{display:flex;gap:16px;margin-bottom:32px;justify-content:center}
+.pin-dot{width:16px;height:16px;border-radius:50%;border:2px solid var(--border);background:transparent;transition:all 0.2s}
+.pin-dot.filled{background:var(--forest);border-color:var(--forest)}
+.pin-keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:280px;width:100%}
+.pin-key{width:100%;aspect-ratio:1;border-radius:50%;border:1.5px solid var(--border);background:var(--warm-white);font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:600;color:var(--earth);cursor:pointer;transition:all 0.15s;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px var(--shadow)}
+.pin-key:hover{border-color:var(--forest-muted);background:var(--forest-pale);color:var(--forest)}
+.pin-key:active{transform:scale(0.93)}
+.pin-key.delete{font-size:20px;color:var(--muted)}
+.pin-key.empty{border:none;background:none;box-shadow:none;cursor:default;pointer-events:none}
+.pin-error{font-family:"DM Mono",monospace;font-size:12px;color:var(--rust);margin-top:20px;letter-spacing:0.08em;min-height:18px;text-align:center}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.pin-dots.shake{animation:shake 0.4s ease}
 </style>
 </head>
 <body>
+
+<!-- PIN SCREEN -->
+<div class="pin-screen" id="pin-screen">
+  <div class="pin-eyebrow">Personal Dashboard · 2026</div>
+  <h1 class="pin-title">Shariti's<br><em>Command Center</em></h1>
+  <p class="pin-sub">Enter your PIN to continue 🌙</p>
+  <div class="pin-dots" id="pin-dots">
+    <div class="pin-dot" id="dot-0"></div>
+    <div class="pin-dot" id="dot-1"></div>
+    <div class="pin-dot" id="dot-2"></div>
+    <div class="pin-dot" id="dot-3"></div>
+  </div>
+  <div class="pin-keypad">
+    <button class="pin-key" onclick="pinPress(1)">1</button>
+    <button class="pin-key" onclick="pinPress(2)">2</button>
+    <button class="pin-key" onclick="pinPress(3)">3</button>
+    <button class="pin-key" onclick="pinPress(4)">4</button>
+    <button class="pin-key" onclick="pinPress(5)">5</button>
+    <button class="pin-key" onclick="pinPress(6)">6</button>
+    <button class="pin-key" onclick="pinPress(7)">7</button>
+    <button class="pin-key" onclick="pinPress(8)">8</button>
+    <button class="pin-key" onclick="pinPress(9)">9</button>
+    <button class="pin-key empty"></button>
+    <button class="pin-key" onclick="pinPress(0)">0</button>
+    <button class="pin-key delete" onclick="pinDelete()">⌫</button>
+  </div>
+  <div class="pin-error" id="pin-error"></div>
+</div>
 
 <!-- HOME -->
 <div class="page active" id="home">
@@ -279,343 +293,139 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
     <p class="home-sub">Your life, all in one place 🌙</p>
   </div>
   <div class="home-cards">
-    <div class="home-card finance d1" onclick="showPage('finance')">
-      <div class="home-card-icon">💰</div>
-      <div class="home-card-text">
-        <div class="home-card-title">Personal Finance</div>
-        <div class="home-card-sub">Budget · Income · Savings · Horse costs</div>
-      </div>
-      <div class="home-card-arrow">›</div>
-    </div>
-    <div class="home-card gypsy d2" onclick="showPage('gypsy')">
-      <div class="home-card-icon">🐴</div>
-      <div class="home-card-text">
-        <div class="home-card-title">Gypsy 🌙</div>
-        <div class="home-card-sub">Care · Diet · Vet calendar · Dewormer</div>
-      </div>
-      <div class="home-card-arrow">›</div>
-    </div>
-    <div class="home-card therapy d3" onclick="showPage('therapy')">
-      <div class="home-card-icon">🌿</div>
-      <div class="home-card-text">
-        <div class="home-card-title">Equine Therapy Journey</div>
-        <div class="home-card-sub">2-year roadmap · Progress tracker</div>
-      </div>
-      <div class="home-card-arrow">›</div>
-    </div>
-    <div class="home-card admin d4" onclick="showPage('admin')">
-      <div class="home-card-icon">📅</div>
-      <div class="home-card-text">
-        <div class="home-card-title">Life Admin</div>
-        <div class="home-card-sub">Bills · Renewals · Reminders</div>
-      </div>
-      <div class="home-card-arrow">›</div>
-    </div>
+    <div class="home-card finance d1" onclick="showPage('finance')"><div class="home-card-icon">💰</div><div class="home-card-text"><div class="home-card-title">Personal Finance</div><div class="home-card-sub">Budget · Income · Savings · Horse costs</div></div><div class="home-card-arrow">›</div></div>
+    <div class="home-card horse d2" onclick="showPage('horse')"><div class="home-card-icon">🐴</div><div class="home-card-text"><div class="home-card-title">Horse Hub</div><div class="home-card-sub">Riding log · Show savings · Pre-show checklist</div></div><div class="home-card-arrow">›</div></div>
+    <div class="home-card admin d3" onclick="showPage('admin')"><div class="home-card-icon">📅</div><div class="home-card-text"><div class="home-card-title">Life Admin</div><div class="home-card-sub">Bills · Renewals · Reminders</div></div><div class="home-card-arrow">›</div></div>
   </div>
-  <div class="home-date">Last updated May 2026</div>
+  <div class="home-date">Last updated July 2026</div>
+  <div class="therapy-link"><a href="#" onclick="showPage('therapy');return false;">🌿 Equine Therapy Journey</a></div>
 </div>
 
 <!-- FINANCE -->
 <div class="page" id="finance">
   <button class="back-btn" onclick="showPage('home')">← Back to Home</button>
-  <div class="page-header">
-    <div class="page-eyebrow">May 2026</div>
-    <h2 class="page-title">💰 Personal <em>Finance</em></h2>
-  </div>
+  <div class="page-header"><div class="page-eyebrow">June 2026</div><h2 class="page-title">💰 Personal <em>Finance</em></h2></div>
   <div class="content">
     <div class="section">
       <div class="section-label">Income</div>
       <div class="income-card">
-        <div class="income-row">
-          <div class="income-lbl">Monthly Income</div>
-          <div class="income-amt">$3,850</div>
-        </div>
+        <div class="income-row"><div class="income-lbl">Monthly Income</div><div class="income-amt">$4,216</div></div>
         <div class="stacked-bar">
-          <div class="bar-seg" style="width:32%;background:var(--hay)"></div>
-          <div class="bar-seg" style="width:19.7%;background:var(--forest-muted)"></div>
-          <div class="bar-seg" style="width:17.5%;background:var(--hay-light)"></div>
-          <div class="bar-seg" style="width:23.4%;background:#D6E8D6"></div>
-          <div class="bar-seg" style="width:7.4%;background:#E2DAD0"></div>
+          <div class="bar-seg" style="width:29.2%;background:var(--hay)"></div>
+          <div class="bar-seg" style="width:26.8%;background:var(--forest-muted)"></div>
+          <div class="bar-seg" style="width:16%;background:var(--hay-light)"></div>
+          <div class="bar-seg" style="width:15.4%;background:#D6E8D6"></div>
+          <div class="bar-seg" style="width:12.6%;background:#E2DAD0"></div>
         </div>
         <div class="bar-legend">
-          <div class="legend-item"><div class="legend-dot" style="background:var(--hay)"></div>Fixed</div>
-          <div class="legend-item"><div class="legend-dot" style="background:var(--forest-muted)"></div>Horse</div>
-          <div class="legend-item"><div class="legend-dot" style="background:var(--hay-light)"></div>Flexible</div>
-          <div class="legend-item"><div class="legend-dot" style="background:#D6E8D6"></div>Savings</div>
-          <div class="legend-item"><div class="legend-dot" style="background:#E2DAD0"></div>Buffer</div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--hay)"></div>Fixed ($1,231)</div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--forest-muted)"></div>Horse ($1,130)</div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--hay-light)"></div>Flexible ($675)</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#D6E8D6"></div>Savings ($650)</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#E2DAD0"></div>Buffer (~$530)</div>
         </div>
       </div>
     </div>
-    <div class="section">
-      <div class="section-label">Fixed Monthly Expenses</div>
-      <div class="card">
-        <div class="budget-list" id="fixed-list"></div>
-        <button class="add-line-btn" onclick="addLine('fixed-list','fixed-total')"><span class="plus">+</span> Add expense</button>
-        <div class="total-row"><span class="total-label">Total Fixed</span><span class="total-val" id="fixed-total">$0.00</span></div>
-      </div>
-    </div>
-    <div class="section">
-      <div class="section-label">Horse Budget · Seasonal</div>
-      <div class="card">
-        <div class="season-tabs">
-          <div class="season-tab active" onclick="showSeason('summer',this)">☀️ Summer</div>
-          <div class="season-tab" onclick="showSeason('fall',this)">🍂 Fall</div>
-          <div class="season-tab" onclick="showSeason('winter',this)">❄️ Winter</div>
-          <div class="season-tab" onclick="showSeason('spring',this)">🌱 Spring</div>
-        </div>
-        <div id="season-summer" class="season-panel active">
-          <div class="budget-list" id="horse-summer-list"></div>
-          <button class="add-line-btn" onclick="addLine('horse-summer-list','horse-summer-total')"><span class="plus">+</span> Add item</button>
-          <div class="total-row"><span class="total-label">☀️ Summer Total</span><span class="total-val" id="horse-summer-total">$0.00</span></div>
-        </div>
-        <div id="season-fall" class="season-panel">
-          <div class="budget-list" id="horse-fall-list"></div>
-          <button class="add-line-btn" onclick="addLine('horse-fall-list','horse-fall-total')"><span class="plus">+</span> Add item</button>
-          <div class="total-row"><span class="total-label">🍂 Fall Total</span><span class="total-val" id="horse-fall-total">$0.00</span></div>
-        </div>
-        <div id="season-winter" class="season-panel">
-          <div class="budget-list" id="horse-winter-list"></div>
-          <button class="add-line-btn" onclick="addLine('horse-winter-list','horse-winter-total')"><span class="plus">+</span> Add item</button>
-          <div class="total-row"><span class="total-label">❄️ Winter Total</span><span class="total-val" id="horse-winter-total">$0.00</span></div>
-        </div>
-        <div id="season-spring" class="season-panel">
-          <div class="budget-list" id="horse-spring-list"></div>
-          <button class="add-line-btn" onclick="addLine('horse-spring-list','horse-spring-total')"><span class="plus">+</span> Add item</button>
-          <div class="total-row"><span class="total-label">🌱 Spring Total</span><span class="total-val" id="horse-spring-total">$0.00</span></div>
-        </div>
-        <div class="info-box"><span>🌿</span><span>Horstmeyer Farm & Garden · Sanford FL · (407) 322-1235 · T/A 2-string $16.99/bale · Coastal $9.99/bale · Free delivery $400+</span></div>
-      </div>
-    </div>
-    <div class="section">
-      <div class="section-label">Flexible Spending</div>
-      <div class="card">
-        <div class="budget-list" id="flex-list"></div>
-        <button class="add-line-btn" onclick="addLine('flex-list','flex-total')"><span class="plus">+</span> Add category</button>
-        <div class="total-row"><span class="total-label">Total Flexible</span><span class="total-val" id="flex-total">$0.00</span></div>
-      </div>
-    </div>
+    <div class="section"><div class="section-label">Fixed Monthly Expenses</div><div class="card"><div class="budget-list" id="fixed-list"></div><button class="add-line-btn" onclick="addLine('fixed-list','fixed-total')"><span class="plus">+</span> Add expense</button><div class="total-row"><span class="total-label">Total Fixed</span><span class="total-val" id="fixed-total">$0.00</span></div></div></div>
+    <div class="section"><div class="section-label">Horse Budget · Monthly</div><div class="card"><div class="budget-list" id="horse-list"></div><button class="add-line-btn" onclick="addLine('horse-list','horse-total')"><span class="plus">+</span> Add item</button><div class="total-row"><span class="total-label">Horse Total</span><span class="total-val" id="horse-total">$0.00</span></div></div></div>
+    <div class="section"><div class="section-label">Flexible Spending</div><div class="card"><div class="budget-list" id="flex-list"></div><button class="add-line-btn" onclick="addLine('flex-list','flex-total')"><span class="plus">+</span> Add category</button><div class="total-row"><span class="total-label">Total Flexible</span><span class="total-val" id="flex-total">$0.00</span></div></div></div>
     <div class="section">
       <div class="section-label">Savings & Goals</div>
       <div class="card">
         <div class="savings-grid">
-          <div class="savings-item"><div class="savings-icon">🐴</div><div class="savings-name">Riding Lessons</div><div class="savings-amt">$300/mo</div></div>
           <div class="savings-item"><div class="savings-icon">✈️</div><div class="savings-name">Vacation Fund</div><div class="savings-amt">$200/mo</div><div class="savings-note">~$2,400/year</div></div>
           <div class="savings-item"><div class="savings-icon">💳</div><div class="savings-name">CC Buffer</div><div class="savings-amt">$150/mo</div></div>
-          <div class="savings-item"><div class="savings-icon">📈</div><div class="savings-name">Marcus HYSA</div><div class="savings-amt">$200/mo</div><div class="savings-note">~4.4% APY</div></div>
+          <div class="savings-item"><div class="savings-icon">📈</div><div class="savings-name">Marcus HYSA</div><div class="savings-amt">$150/mo</div><div class="savings-note">~4.4% APY</div></div>
+          <div class="savings-item"><div class="savings-icon">🏆</div><div class="savings-name">Horse Shows</div><div class="savings-amt">$150/mo</div><div class="savings-note">~$1,800/year</div></div>
         </div>
-        <div class="total-row"><span class="total-label">Total Savings & Goals</span><span class="total-val">$900.00</span></div>
+        <div class="total-row"><span class="total-label">Total Savings & Goals</span><span class="total-val">$650.00</span></div>
       </div>
     </div>
-    <div class="callout callout-green"><div class="callout-text green"><strong>Monthly Buffer</strong>After all expenses, horse, flexible & savings</div><div class="callout-amount green">~$286<small>/ month</small></div></div>
-    <div class="callout callout-moon"><div class="callout-text moon"><strong>Annual Savings & Goals</strong>Lessons + vacation + HYSA + vet + buffer</div><div class="callout-amount moon">~$14,232<small>/ year</small></div></div>
+    <div class="callout callout-green"><div class="callout-text green"><strong>Monthly Buffer</strong>After all expenses, horse, flexible & savings</div><div class="callout-amount green">~$530<small>/ month</small></div></div>
+    <div class="callout callout-moon"><div class="callout-text moon"><strong>Annual Savings & Goals</strong>Vacation + HYSA + shows + CC buffer</div><div class="callout-amount moon">~$7,800<small>/ year</small></div></div>
   </div>
   <div class="footer">Shariti's Command Center · 🌙</div>
 </div>
 
-<!-- GYPSY -->
-<div class="page" id="gypsy">
+<!-- HORSE HUB -->
+<div class="page" id="horse">
   <button class="back-btn" onclick="showPage('home')">← Back to Home</button>
-  <div class="page-header">
-    <div class="page-eyebrow">Winter Garden Equestrian · Kissimmee, FL</div>
-    <h2 class="page-title">🐴 <em>Gypsy</em> 🌙</h2>
-  </div>
-  <div class="content">
-    <div class="gypsy-hero">
-      <div class="gypsy-tag">🩵 BLM Mustang Mare</div>
-      <div class="gypsy-name">Gypsy 🌙</div>
-      <div class="gypsy-sub">Winter Garden Equestrian · Kissimmee, FL</div>
-      <div class="gypsy-stats">
-        <div class="stat-item"><span class="stat-val">8</span><div class="stat-lbl">Years Old</div></div>
-        <div class="stat-item"><span class="stat-val">940</span><div class="stat-lbl">Pounds</div></div>
-        <div class="stat-item"><span class="stat-val">14.2H</span><div class="stat-lbl">Height</div></div>
-      </div>
-      <div style="margin-top:14px;font-size:14px;color:var(--muted);font-style:italic;">Born July 5, 2017 · 🎂 Next birthday in July</div>
-    </div>
-    <div class="section">
-      <div class="section-label">Care Team</div>
-      <div class="care-grid">
-        <div class="care-item"><div class="care-role">Veterinarian</div><div class="care-name">Dr. Danielle McCallister</div><div class="care-detail">Orlando Equine Veterinary Care<br>9311 Charles E Limpus Rd, Orlando FL<br>(407) 489-7270</div></div>
-        <div class="care-item"><div class="care-role">Chiropractor</div><div class="care-name">Dr. Raquel</div><div class="care-detail">Palmetto Chiropractor<br>$140/visit · Frequency TBD</div></div>
-        <div class="care-item"><div class="care-role">Nutritionist</div><div class="care-name">Connie</div><div class="care-detail">17 Hands Nutrition<br>Consult post-purchase</div></div>
-        <div class="care-item"><div class="care-role">Insurance</div><div class="care-name">Hartford Insurance</div><div class="care-detail">Major Medical $7,500<br>+ Emergency Colic Surgery<br>~$31/mo · $373/year</div></div>
-      </div>
-    </div>
-    <div class="section">
-      <div class="section-label">Diet & Nutrition</div>
-      <div class="diet-tbd">
-        <div class="diet-tbd-icon">🌿</div>
-        <div class="diet-tbd-title">Diet Protocol — TBD</div>
-        <div class="diet-tbd-text">Full diet plan to be confirmed with <strong>Connie at 17 Hands Nutrition</strong> after purchase.<br>Budget placeholder: ~$60/month.</div>
-      </div>
-      <div class="card">
-        <div class="card-header"><div class="card-title">Psyllium Protocol</div><span class="badge badge-green">Year Round · Florida</span></div>
-        <div class="protocol-grid">
-          <div class="protocol-item"><div class="protocol-val">7 days</div><div class="protocol-lbl">ON every month</div></div>
-          <div class="protocol-item"><div class="protocol-val">3 weeks</div><div class="protocol-lbl">OFF every month</div></div>
-          <div class="protocol-item"><div class="protocol-val">2–3 tbsp</div><div class="protocol-lbl">Daily dose</div></div>
-          <div class="protocol-item"><div class="protocol-val">~$10</div><div class="protocol-lbl">Per month</div></div>
-        </div>
-        <div class="warn-box"><span>⚠️</span><span>Non-negotiable for Florida sandy pasture. Prevents sand colic. Use unflavored Metamucil or SandClear.</span></div>
-      </div>
-    </div>
-    <div class="section">
-      <div class="section-label">Dewormer Schedule 🪱</div>
-      <div class="card">
-        <div class="deworm-list">
-          <div class="deworm-item checked" onclick="toggleDeworm(this)"><div class="deworm-checkbox">✓</div><div class="deworm-label">March 2026</div><div class="deworm-date">Completed</div></div>
-          <div class="deworm-item" onclick="toggleDeworm(this)"><div class="deworm-checkbox"></div><div class="deworm-label">June 2026</div><div class="deworm-date">Due Jun 1</div></div>
-          <div class="deworm-item" onclick="toggleDeworm(this)"><div class="deworm-checkbox"></div><div class="deworm-label">September 2026</div><div class="deworm-date">Due Sep 1</div></div>
-          <div class="deworm-item" onclick="toggleDeworm(this)"><div class="deworm-checkbox"></div><div class="deworm-label">December 2026</div><div class="deworm-date">Due Dec 1</div></div>
-        </div>
-      </div>
-    </div>
-    <div class="section">
-      <div class="section-label">Vet Calendar 2026</div>
-      <div class="card">
-        <div class="vet-list">
-          <div class="vet-item done"><div class="vet-month">MAR<br>20</div><div class="vet-divider"></div><div class="vet-content"><div class="vet-title">Spring Vaccines</div><div class="vet-detail">EWT · West Nile · Rhino Flu · Exam</div></div><div class="vet-cost">$170 ✅</div></div>
-          <div class="vet-item"><div class="vet-month">JUL</div><div class="vet-divider"></div><div class="vet-content"><div class="vet-title">Dental Float</div><div class="vet-detail">Annual · may need sedation (+$25–50)</div></div><div class="vet-cost">~$150–$250</div></div>
-          <div class="vet-item"><div class="vet-month">SEP<br>18</div><div class="vet-divider"></div><div class="vet-content"><div class="vet-title">Fall Boosters</div><div class="vet-detail">EWT · West Nile · Rhino Flu Calvenza</div></div><div class="vet-cost">~$140–$155</div></div>
-          <div class="vet-item"><div class="vet-month">NOV<br>11</div><div class="vet-divider"></div><div class="vet-content"><div class="vet-title">Strangles + Coggins</div><div class="vet-detail">Pinnacle IN · Coggins EIA AGID</div></div><div class="vet-cost">~$100–$130</div></div>
-        </div>
-        <div class="info-box"><span>ℹ️</span><span>Farm call split 4+ ways = ~$15 your share · Dr. McCallister · Orlando Equine · (407) 489-7270</span></div>
-      </div>
-    </div>
-    <div class="section">
-      <div class="section-label">Show Name Ideas ⭐️</div>
-      <div class="card">
-        <div class="show-name-hint">Tap to vote for your favorite</div>
-        <div class="sync-status" id="show-name-sync">Loading...</div>
-        <div class="show-names" id="show-names-list">
-          <div class="show-name-item" data-name="Midnight Gypsy Moon" onclick="selectShowName(this)">
-            <div class="show-name-left"><span class="show-name-star">✦</span> Midnight Gypsy Moon</div>
-            <span class="vote-badge">✓ Selected</span>
-          </div>
-          <div class="show-name-item" data-name="Black Velvet Gypsy" onclick="selectShowName(this)">
-            <div class="show-name-left"><span class="show-name-star">✦</span> Black Velvet Gypsy</div>
-            <span class="vote-badge">✓ Selected</span>
-          </div>
-          <div class="show-name-item" data-name="Velvet Underground" onclick="selectShowName(this)">
-            <div class="show-name-left"><span class="show-name-star">✦</span> Velvet Underground</div>
-            <span class="vote-badge">✓ Selected</span>
-          </div>
-          <div class="show-name-item" data-name="Gypsy Stardust" onclick="selectShowName(this)">
-            <div class="show-name-left"><span class="show-name-star">✦</span> Gypsy Stardust</div>
-            <span class="vote-badge">✓ Selected</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="footer">Shariti's Command Center · 🌙</div>
-</div>
-
-<!-- THERAPY -->
-<div class="page" id="therapy">
-  <button class="back-btn" onclick="showPage('home')">← Back to Home</button>
-  <div class="page-header">
-    <div class="page-eyebrow">A Two Year Journey</div>
-    <h2 class="page-title">🌿 Equine Therapy <em>Journey</em></h2>
-  </div>
+  <div class="page-header"><div class="page-eyebrow">Jesper · Winter Garden Equestrian</div><h2 class="page-title">🐴 Horse <em>Hub</em></h2></div>
   <div class="content">
 
-    <div class="therapy-hero">
-      <div class="therapy-tag">Gypsy & Me</div>
-      <div class="therapy-title">The Roadmap</div>
-      <div class="therapy-sub">A guided path toward using your bond with Gypsy to help others — grounded in education, patience, and the connection you've already built.</div>
-      <div class="therapy-progress-wrap"><div class="therapy-progress-fill" id="therapyProgressFill"></div></div>
-      <div class="therapy-progress-label" id="therapyProgressLabel">0 of 0 complete</div>
-    </div>
-
-    <div class="sync-status" id="therapy-sync">Loading...</div>
-
-    <!-- Phase 1 -->
-    <div class="phase-block" id="tphase1">
-      <div class="phase-header-row">
-        <div class="phase-marker">1</div>
-        <div class="phase-info-wrap">
-          <div class="phase-timeline-lbl">Now — Month 6</div>
-          <div class="phase-title-txt">Foundation — Horse & Self</div>
+    <!-- RIDING LOG -->
+    <div class="section">
+      <div class="section-label">Riding Log</div>
+      <div class="sync-status" id="log-sync"></div>
+      <div class="card">
+        <div class="month-nav">
+          <button class="month-nav-btn" onclick="changeMonth(-1)">‹ Prev</button>
+          <div class="month-title" id="month-title"></div>
+          <button class="month-nav-btn" onclick="changeMonth(1)">Next ›</button>
         </div>
-        <div class="phase-count-badge" id="tcount-1">0/7</div>
-      </div>
-      <div class="therapy-items">
-        <div class="therapy-item" onclick="toggleTherapy(this)"><div class="therapy-check"></div><div class="therapy-item-content"><div class="therapy-item-label">Get Gypsy healthy — treat ulcers, resolve lameness<span class="therapy-tag-pill tag-key">Priority</span></div><div class="therapy-item-note">Everything starts here. A healthy horse is a therapy horse.</div></div></div>
-        <div class="therapy-item" onclick="toggleTherapy(this)"><div class="therapy-check"></div><div class="therapy-item-content"><div class="therapy-item-label">Complete ownership transfer and get insurance</div><div class="therapy-item-note">You need to own her before any formal program involvement</div></div></div>
-        <div class="therapy-item" onclick="toggleTherapy(this)"><div class="therapy-check"></div><div class="therapy-item-content"><div class="therapy-item-label">Establish consistent groundwork routine<span class="therapy-tag-pill tag-key">Foundation</span></div><div class="therapy-item-note">Daily handling, leading, desensitization — this IS therapy horse training</div></div></div>
-        <div class="therapy-item" onclick="toggleTherapy(this)"><div class="therapy-check"></div><div class="therapy-item-content"><div class="therapy-item-label">Research PATH International<span class="therapy-tag-pill tag-free">Free</span></div><div class="therapy-item-note">pathintl.org — premier equine therapy org. Read their horse standards and requirements</div></div></div>
-        <div class="therapy-item" onclick="toggleTherapy(this)"><div class="therapy-check"></div><div class="therapy-item-content"><div class="therapy-item-label">Get CPR and first aid certified<span class="therapy-tag-pill tag-paid">~$50–100</span></div><div class="therapy-item-note">Required for most programs. Red Cross offers courses regularly</div></div></div>
-        <div class="therapy-item" onclick="toggleTherapy(this)"><div class="therapy-check"></div><div class="therapy-item-content"><div class="therapy-item-label">Read foundational books on equine assisted learning<span class="therapy-tag-pill tag-free">Library</span></div><div class="therapy-item-note">"Horses Don't Lie" by Chris Irwin · "The Tao of Equus" by Linda Kohanov</div></div></div>
-        <div class="therapy-item" onclick="toggleTherapy(this)"><div class="therapy-check"></div><div class="therapy-item-content"><div class="therapy-item-label">Join online equine therapy communities<span class="therapy-tag-pill tag-free">Free</span></div><div class="therapy-item-note">Facebook groups, Reddit r/equinetherapy — learn from practitioners already doing this work</div></div></div>
-      </div>
-    </div>
-
-    <!-- Phase 2 -->
-    <div class="phase-block" id="tphase2">
-      <div class="phase-header-row">
-        <div class="phase-marker">2</div>
-        <div class="phase-info-wrap">
-          <div class="phase-timeline-lbl">Month 6 — Month 12</div>
-          <div class="phase-title-txt">Education & Training</div>
+        <div class="month-summary">
+          <div class="summary-stat"><span class="summary-val" id="stat-rides">0</span><div class="summary-lbl">Ride days</div></div>
+          <div class="summary-stat"><span class="summary-val" id="stat-rest">0</span><div class="summary-lbl">Rest days</div></div>
+          <div class="summary-stat"><span class="summary-val" id="stat-lessons">0</span><div class="summary-lbl">Lessons</div></div>
         </div>
-        <div class="phase-count-badge" id="tcount-2">0/7</div>
-      </div>
-      <div class="therapy-items">
-        <div class="therapy-item" onclick="toggleTherapy(this)"><div class="therapy-check"></div><div class="therapy-item-content"><div class="therapy-item-label">Complete an Equine Assisted Learning intro course<span class="therapy-tag-pill tag-paid">~$200–500</span></div><div class="therapy-item-note">EAGALA and OK Corral Series both offer online intro courses</div></div></div>
-        <div class="therapy-item" onclick="toggleTherapy(this)"><div class="therapy-check"></div><div class="therapy-item-content"><div class="therapy-item-label">Volunteer at a local therapeutic riding center<span class="therapy-tag-pill tag-free">Free</span></div><div class="therapy-item-note">Invaluable hands-on experience. Search PATH centers near Kissimmee</div></div></div>
-        <div class="therapy-item" onclick="toggleTherapy(this)"><div class="therapy-check"></div><div class="therapy-item-content"><div class="therapy-item-label">Complete Gypsy's temperament evaluation<span class="therapy-tag-pill tag-key">Key Step</span></div><div class="therapy-item-note">Most programs require a formal horse temperament assessment</div></div></div>
-        <div class="therapy-item" onclick="toggleTherapy(this)"><div class="therapy-check"></div><div class="therapy-item-content"><div class="therapy-item-label">Study natural horsemanship principles<span class="therapy-tag-pill tag-free">Free–Low Cost</span></div><div class="therapy-item-note">Parelli, Clinton Anderson YouTube — groundwork skills translate directly to therapy work</div></div></div>
-        <div class="therapy-item" onclick="toggleTherapy(this)"><div class="therapy-check"></div><div class="therapy-item-content"><div class="therapy-item-label">Research liability insurance for equine activities<span class="therapy-tag-pill tag-paid">~$300–500/yr</span></div><div class="therapy-item-note">Separate from horse insurance. Needed if people interact with Gypsy in any structured way</div></div></div>
-        <div class="therapy-item" onclick="toggleTherapy(this)"><div class="therapy-check"></div><div class="therapy-item-content"><div class="therapy-item-label">Connect with a licensed mental health professional<span class="therapy-tag-pill tag-key">Partnership</span></div><div class="therapy-item-note">EAP requires a licensed professional partner. EAL does not — but a partnership opens more doors</div></div></div>
-        <div class="therapy-item" onclick="toggleTherapy(this)"><div class="therapy-check"></div><div class="therapy-item-content"><div class="therapy-item-label">Document Gypsy's training progress and temperament<span class="therapy-tag-pill tag-free">Free</span></div><div class="therapy-item-note">Keep a journal of her responses to different people, environments and situations</div></div></div>
-      </div>
-    </div>
-
-    <!-- Phase 3 -->
-    <div class="phase-block" id="tphase3">
-      <div class="phase-header-row">
-        <div class="phase-marker">3</div>
-        <div class="phase-info-wrap">
-          <div class="phase-timeline-lbl">Month 12 — Month 18</div>
-          <div class="phase-title-txt">Building Your Practice</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+          <div class="week-nav" style="margin-bottom:0;flex:1" id="week-nav-wrap">
+            <button class="week-nav-btn" onclick="changeWeek(-1)">‹</button>
+            <div class="week-label" id="week-label"></div>
+            <button class="week-nav-btn" onclick="changeWeek(1)">›</button>
+          </div>
+          <button id="view-toggle" onclick="toggleCalView()" style="margin-left:10px;flex-shrink:0;background:none;border:1px solid var(--border);border-radius:8px;padding:5px 12px;cursor:pointer;font-family:'DM Mono',sans-serif;font-size:11px;color:var(--muted);transition:all 0.2s">📅 Month</button>
         </div>
-        <div class="phase-count-badge" id="tcount-3">0/6</div>
-      </div>
-      <div class="therapy-items">
-        <div class="therapy-item" onclick="toggleTherapy(this)"><div class="therapy-check"></div><div class="therapy-item-content"><div class="therapy-item-label">Complete EAGALA foundational training<span class="therapy-tag-pill tag-paid">~$1,000–1,500</span></div><div class="therapy-item-note">The gold standard EAL/EAP certification. Can be done without a license for the equine specialist role</div></div></div>
-        <div class="therapy-item" onclick="toggleTherapy(this)"><div class="therapy-check"></div><div class="therapy-item-content"><div class="therapy-item-label">Shadow experienced equine therapy practitioners<span class="therapy-tag-pill tag-free">Free</span></div><div class="therapy-item-note">Ask PATH centers or EAGALA practitioners if you can observe sessions</div></div></div>
-        <div class="therapy-item" onclick="toggleTherapy(this)"><div class="therapy-check"></div><div class="therapy-item-content"><div class="therapy-item-label">Design simple groundwork based activities<span class="therapy-tag-pill tag-key">Creative</span></div><div class="therapy-item-note">Develop your own session activities using Gypsy's strengths and personality</div></div></div>
-        <div class="therapy-item" onclick="toggleTherapy(this)"><div class="therapy-check"></div><div class="therapy-item-content"><div class="therapy-item-label">Consult a lawyer about liability and business structure<span class="therapy-tag-pill tag-paid">~$100–300</span></div><div class="therapy-item-note">Even informal sessions need liability protection. An LLC may make sense</div></div></div>
-        <div class="therapy-item" onclick="toggleTherapy(this)"><div class="therapy-check"></div><div class="therapy-item-content"><div class="therapy-item-label">Identify your target population<span class="therapy-tag-pill tag-key">Focus</span></div><div class="therapy-item-note">Children, veterans, anxiety/trauma — Gypsy's calm energy suits anxiety and trauma work beautifully</div></div></div>
-        <div class="therapy-item" onclick="toggleTherapy(this)"><div class="therapy-check"></div><div class="therapy-item-content"><div class="therapy-item-label">Attend an equine therapy conference or workshop<span class="therapy-tag-pill tag-paid">~$200–500</span></div><div class="therapy-item-note">EAGALA annual conference, PATH Intl symposium — incredible networking and learning</div></div></div>
+        <div class="week-grid" id="week-grid"></div>
+        <div class="month-grid-wrap" id="month-grid-wrap" style="display:none"></div>
+        <div style="font-size:11px;color:var(--muted);font-family:'DM Mono',monospace;text-align:center;margin-top:4px">Tap any day to log activity</div>
       </div>
     </div>
 
-    <!-- Phase 4 -->
-    <div class="phase-block" id="tphase4">
-      <div class="phase-header-row">
-        <div class="phase-marker">4</div>
-        <div class="phase-info-wrap">
-          <div class="phase-timeline-lbl">Month 18 — Year 2+</div>
-          <div class="phase-title-txt">Launching & Growing</div>
+    <!-- SHOW SAVINGS -->
+    <div class="section">
+      <div class="section-label">Show Savings Tracker</div>
+      <div class="sync-status" id="show-sync"></div>
+      <div class="show-tracker">
+        <div class="show-item">
+          <div class="show-item-header"><div><div class="show-item-name">Ocala Schooling Trip</div><div class="show-item-date">August 2026 · Majestic Oaks</div></div><div class="show-item-target">$260<small>target</small></div></div>
+          <div class="progress-track"><div class="progress-fill" id="ocala-bar" style="width:0%"></div></div>
+          <div class="progress-labels"><span class="progress-saved" id="ocala-saved">$0 saved</span><span id="ocala-remaining">$260 to go</span></div>
+          <div style="display:flex;gap:8px;margin-top:12px">
+            <button class="show-add-btn" onclick="addToShow('ocala',50)">+ $50</button>
+            <button class="show-add-btn" onclick="addToShow('ocala',100)">+ $100</button>
+            <button class="show-add-btn" onclick="addToShowCustom('ocala')">Custom</button>
+          </div>
         </div>
-        <div class="phase-count-badge" id="tcount-4">0/6</div>
+        <div class="show-item">
+          <div class="show-item-header"><div><div class="show-item-name">GOHJA Show</div><div class="show-item-date">November 2026 · Clarcona Horse Park, Apopka</div></div><div class="show-item-target">$650<small>target</small></div></div>
+          <div class="progress-track"><div class="progress-fill" id="gohja-bar" style="width:0%"></div></div>
+          <div class="progress-labels"><span class="progress-saved" id="gohja-saved">$0 saved</span><span id="gohja-remaining">$650 to go</span></div>
+          <div style="display:flex;gap:8px;margin-top:12px">
+            <button class="show-add-btn" onclick="addToShow('gohja',50)">+ $50</button>
+            <button class="show-add-btn" onclick="addToShow('gohja',150)">+ $150</button>
+            <button class="show-add-btn" onclick="addToShowCustom('gohja')">Custom</button>
+          </div>
+        </div>
       </div>
-      <div class="therapy-items">
-        <div class="therapy-item" onclick="toggleTherapy(this)"><div class="therapy-check"></div><div class="therapy-item-content"><div class="therapy-item-label">Partner with an existing therapy center or wellness practice<span class="therapy-tag-pill tag-key">Collaboration</span></div><div class="therapy-item-note">Rather than starting from scratch, bring Gypsy to an established program</div></div></div>
-        <div class="therapy-item" onclick="toggleTherapy(this)"><div class="therapy-check"></div><div class="therapy-item-content"><div class="therapy-item-label">Formalize liability waivers and participant agreements<span class="therapy-tag-pill tag-paid">~$200–400</span></div><div class="therapy-item-note">Non-negotiable before anyone interacts with Gypsy in a structured program context</div></div></div>
-        <div class="therapy-item" onclick="toggleTherapy(this)"><div class="therapy-check"></div><div class="therapy-item-content"><div class="therapy-item-label">Run pilot sessions with trusted friends or family<span class="therapy-tag-pill tag-free">Free</span></div><div class="therapy-item-note">Low stakes practice runs. Observe how Gypsy responds to different people and energy</div></div></div>
-        <div class="therapy-item" onclick="toggleTherapy(this)"><div class="therapy-check"></div><div class="therapy-item-content"><div class="therapy-item-label">Pursue continuing education annually<span class="therapy-tag-pill tag-paid">Ongoing</span></div><div class="therapy-item-note">The field evolves constantly. Annual workshops keep your skills current</div></div></div>
-        <div class="therapy-item" onclick="toggleTherapy(this)"><div class="therapy-check"></div><div class="therapy-item-content"><div class="therapy-item-label">Document and evaluate your sessions<span class="therapy-tag-pill tag-free">Free</span></div><div class="therapy-item-note">Keep records of activities, participant responses and Gypsy's behavior</div></div></div>
-        <div class="therapy-item" onclick="toggleTherapy(this)"><div class="therapy-check"></div><div class="therapy-item-content"><div class="therapy-item-label">Explore nonprofit or grant funding options<span class="therapy-tag-pill tag-free">Free to research</span></div><div class="therapy-item-note">Equine therapy programs qualify for various grants — could offset Gypsy's costs long term</div></div></div>
-      </div>
+      <div class="info-box"><span>📋</span><span>GOHJA: $22/entry × 4 classes + $50 office fee + $40 stall + $15 show day membership + $100 travel + $160 trainer fee · Budget padded to $650</span></div>
     </div>
 
-    <div class="therapy-quote">
-      <p>"The horse is a mirror to your soul — and sometimes you might not like what you see.<br>Other times, it's the most beautiful thing you've ever seen."<br><span style="font-size:13px;letter-spacing:1px;font-style:normal;font-family:'DM Mono',monospace;color:var(--muted)">— Buck Brannaman</span></p>
-    </div>
-    <div style="text-align:center;margin-top:16px">
-      <button class="reset-btn" onclick="resetTherapy()">Reset Progress</button>
+    <!-- PRE-SHOW CHECKLIST -->
+    <div class="section">
+      <div class="section-label">Pre-Show Checklist</div>
+      <div class="sync-status" id="checklist-sync"></div>
+      <div class="checklist" id="checklist-list">
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-content"><div class="check-label">Call Dr. Raquel — chiropractor<span class="check-urgent">This Month</span></div><div class="check-note">Palmetto Chiropractor · $140/visit</div></div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-content"><div class="check-label">Schedule saddle fitter</div><div class="check-note">Check tack fit on Jesper before showing</div></div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-content"><div class="check-label">Decide: Hunters vs Jumpers</div><div class="check-note">Discuss with Laken and Brooke</div></div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-content"><div class="check-label">Confirm class entries with Laken</div><div class="check-note">4 classes planned · $22/entry</div></div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-content"><div class="check-label">Submit show entry</div><div class="check-note">Email gohjaentries@gmail.com · Contact Peggy 407.538.4185</div></div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-content"><div class="check-label">Arrange hauling with Laken</div><div class="check-note">Clarcona Horse Park · 3535 Damon Rd, Apopka FL · ~20 min from Winter Garden</div></div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-content"><div class="check-label">Pack tack & horse supplies</div><div class="check-note">Saddle, bridle, grooming kit, first aid, hay, buckets, Metamucil</div></div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-content"><div class="check-label">Confirm show outfit</div><div class="check-note">Breeches, boots, helmet, show coat</div></div></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><div class="check-content"><div class="check-label">Ocala schooling trip — arrange with Laken</div><div class="check-note">August · Majestic Oaks · Split hauling with another rider</div></div></div>
+      </div>
     </div>
 
   </div>
@@ -625,261 +435,417 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 <!-- ADMIN -->
 <div class="page" id="admin">
   <button class="back-btn" onclick="showPage('home')">← Back to Home</button>
-  <div class="page-header">
-    <div class="page-eyebrow">2026</div>
-    <h2 class="page-title">📅 Life <em>Admin</em></h2>
-  </div>
+  <div class="page-header"><div class="page-eyebrow">2026</div><h2 class="page-title">📅 Life <em>Admin</em></h2></div>
   <div class="content">
-    <div class="section">
-      <div class="section-label">Renewals & Reminders</div>
-      <div class="card">
-        <div class="bill-list">
-          <div class="bill-item"><span class="bill-name">📱 Mint Mobile · Phone</span><div class="bill-right"><span class="bill-date">Every 3 months · $129.39</span></div></div>
-          <div class="bill-item"><span class="bill-name">🚗 Progressive · Auto Insurance</span><div class="bill-right"><span class="bill-date">Nov 16, 2026</span><span class="bill-flag flag-amber">Renews</span></div></div>
-          <div class="bill-item"><span class="bill-name">📺 Apple TV</span><div class="bill-right"><span class="bill-date">End of F1 Season</span><span class="bill-flag flag-rust">Cancel</span></div></div>
-          <div class="bill-item"><span class="bill-name">🐴 Hartford Horse Insurance</span><div class="bill-right"><span class="bill-date">Annual · $373/year</span><span class="bill-flag flag-amber">After healthy</span></div></div>
-          <div class="bill-item"><span class="bill-name">💉 Dental Float</span><div class="bill-right"><span class="bill-date">July 2026</span><span class="bill-flag flag-amber">~$150–$250</span></div></div>
-          <div class="bill-item"><span class="bill-name">💉 Fall Boosters</span><div class="bill-right"><span class="bill-date">Sep 18, 2026</span><span class="bill-flag flag-amber">~$140–$155</span></div></div>
-          <div class="bill-item"><span class="bill-name">💉 Strangles + Coggins</span><div class="bill-right"><span class="bill-date">Nov 11, 2026</span><span class="bill-flag flag-amber">~$100–$130</span></div></div>
-        </div>
-      </div>
+    <div class="section"><div class="section-label">Renewals & Reminders</div>
+      <div class="card"><div class="bill-list">
+        <div class="bill-item"><span class="bill-name">📱 Mint Mobile · Phone</span><div class="bill-right"><span class="bill-date">Every 3 months · $129.39</span></div></div>
+        <div class="bill-item"><span class="bill-name">🚗 Progressive · Auto Insurance</span><div class="bill-right"><span class="bill-date">Nov 16, 2026</span><span class="bill-flag flag-amber">Renews</span></div></div>
+        <div class="bill-item"><span class="bill-name">📺 Apple TV</span><div class="bill-right"><span class="bill-date">End of F1 Season</span><span class="bill-flag flag-rust">Cancel</span></div></div>
+        <div class="bill-item"><span class="bill-name">🐴 Horse Insurance</span><div class="bill-right"><span class="bill-date">Annual · $373/year</span><span class="bill-flag flag-amber">Review for Jesper</span></div></div>
+      </div></div>
     </div>
   </div>
   <div class="footer">Shariti's Command Center · 🌙</div>
 </div>
 
-<script>
-// ═══════════════════════════════════════
-// SUPABASE CONFIG
-// ═══════════════════════════════════════
-const SUPABASE_URL = 'https://kfxqqjydkaykebbwlbbh.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_roBhQRgwLnnr-n9x2hZpbw_S9JJ_mI3';
-
-async function sbGet(key) {
-  try {
-    const res = await fetch(`${SUPABASE_URL}/rest/v1/user_data?key=eq.${encodeURIComponent(key)}&select=value`, {
-      headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` }
-    });
-    const data = await res.json();
-    return data && data[0] ? JSON.parse(data[0].value) : null;
-  } catch(e) { return null; }
-}
-
-async function sbSet(key, value) {
-  try {
-    await fetch(`${SUPABASE_URL}/rest/v1/user_data`, {
-      method: 'POST',
-      headers: {
-        'apikey': SUPABASE_KEY,
-        'Authorization': `Bearer ${SUPABASE_KEY}`,
-        'Content-Type': 'application/json',
-        'Prefer': 'resolution=merge-duplicates'
-      },
-      body: JSON.stringify({ key, value: JSON.stringify(value) })
-    });
-  } catch(e) {}
-}
-
-// ═══════════════════════════════════════
-// PAGE NAV
-// ═══════════════════════════════════════
-function showPage(id) {
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  window.scrollTo(0,0);
-}
-
-function showSeason(season, el) {
-  document.querySelectorAll('.season-panel').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.season-tab').forEach(t => t.classList.remove('active'));
-  document.getElementById('season-' + season).classList.add('active');
-  el.classList.add('active');
-}
-
-// ═══════════════════════════════════════
-// DEWORMER
-// ═══════════════════════════════════════
-function toggleDeworm(item) {
-  item.classList.toggle('checked');
-  const box = item.querySelector('.deworm-checkbox');
-  const date = item.querySelector('.deworm-date');
-  if (item.classList.contains('checked')) {
-    box.textContent = '✓'; date.textContent = 'Completed';
-  } else {
-    box.textContent = '';
-    const lbl = item.querySelector('.deworm-label').textContent;
-    if (lbl.includes('June')) date.textContent = 'Due Jun 1';
-    else if (lbl.includes('September')) date.textContent = 'Due Sep 1';
-    else if (lbl.includes('December')) date.textContent = 'Due Dec 1';
-  }
-}
-
-// ═══════════════════════════════════════
-// BUDGET
-// ═══════════════════════════════════════
-function recalcTotal(totalId) {
-  const el = document.getElementById(totalId);
-  if (!el) return;
-  const panel = el.closest('.season-panel') || el.closest('.card');
-  if (!panel) return;
-  let sum = 0;
-  panel.querySelectorAll('.budget-amount-input').forEach(i => { sum += parseFloat(i.value) || 0; });
-  el.textContent = '$' + sum.toFixed(2);
-}
-
-function makeLine(label, amount, note, totalId) {
-  const line = document.createElement('div');
-  line.className = 'budget-line';
-  line.innerHTML = `
-    <div class="budget-label-wrap">
-      <input class="budget-label-input" type="text" value="${label}" placeholder="Expense name">
-      <input class="budget-note-input" type="text" value="${note||''}" placeholder="Note (optional)">
+<!-- THERAPY (hidden) -->
+<div class="page" id="therapy">
+  <button class="back-btn" onclick="showPage('home')">← Back to Home</button>
+  <div class="page-header"><div class="page-eyebrow">On the Back Burner · Revisit When Ready</div><h2 class="page-title">🌿 Equine Therapy <em>Journey</em></h2></div>
+  <div class="content">
+    <div class="therapy-hero">
+      <div class="therapy-tag">Future Goal</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;color:var(--earth);margin-bottom:6px">The Roadmap</div>
+      <div style="font-size:14px;color:var(--muted);line-height:1.6;margin-bottom:20px">Saved here for when you're ready to revisit.</div>
+      <div class="therapy-progress-wrap"><div class="therapy-progress-fill" id="therapyProgressFill"></div></div>
+      <div class="therapy-progress-label" id="therapyProgressLabel">0 of 0 complete</div>
     </div>
-    <input class="budget-amount-input" type="number" step="0.01" value="${amount}" placeholder="0.00">
-    <button class="delete-btn" title="Remove">×</button>
-  `;
-  line.querySelector('.budget-amount-input').addEventListener('input', () => recalcTotal(totalId));
-  line.querySelector('.delete-btn').addEventListener('click', () => { line.remove(); recalcTotal(totalId); });
-  return line;
-}
+    <div class="sync-status" id="therapy-sync"></div>
+    <div class="phase-block" id="tphase1"><div class="phase-header-row"><div class="phase-marker">1</div><div class="phase-info-wrap"><div class="phase-timeline-lbl">Now — Month 6</div><div class="phase-title-txt">Foundation — Horse & Self</div></div><div class="phase-count-badge" id="tcount-1">0/7</div></div><div class="therapy-items"><div class="therapy-item" onclick="toggleTherapy(this)"><div class="therapy-check"></div><div class="therapy-item-content"><div class="therapy-item-label">Get horse healthy<span class="therapy-tag-pill tag-key">Priority</span></div></div></div><div class="therapy-item" onclick="toggleTherapy(this)"><div class="therapy-check"></div><div class="therapy-item-content"><div class="therapy-item-label">Complete ownership transfer and get insurance</div></div></div><div class="therapy-item" onclick="toggleTherapy(this)"><div class="therapy-check"></div><div class="therapy-item-content"><div class="therapy-item-label">Establish consistent groundwork routine<span class="therapy-tag-pill tag-key">Foundation</span></div></div></div><div class="therapy-item" onclick="toggleTherapy(this)"><div class="therapy-check"></div><div class="therapy-item-content"><div class="therapy-item-label">Research PATH International<span class="therapy-tag-pill tag-free">Free</span></div><div class="therapy-item-note">pathintl.org</div></div></div><div class="therapy-item" onclick="toggleTherapy(this)"><div class="therapy-check"></div><div class="therapy-item-content"><div class="therapy-item-label">Get CPR and first aid certified<span class="therapy-tag-pill tag-paid">~$50–100</span></div></div></div><div class="therapy-item" onclick="toggleTherapy(this)"><div class="therapy-check"></div><div class="therapy-item-content"><div class="therapy-item-label">Read foundational equine therapy books<span class="therapy-tag-pill tag-free">Library</span></div><div class="therapy-item-note">"Horses Don't Lie" · "The Tao of Equus"</div></div></div><div class="therapy-item" onclick="toggleTherapy(this)"><div class="therapy-check"></div><div class="therapy-item-content"><div class="therapy-item-label">Join online equine therapy communities<span class="therapy-tag-pill tag-free">Free</span></div></div></div></div></div>
+    <div class="phase-block" id="tphase2"><div class="phase-header-row"><div class="phase-marker">2</div><div class="phase-info-wrap"><div class="phase-timeline-lbl">Month 6 — Month 12</div><div class="phase-title-txt">Education & Training</div></div><div class="phase-count-badge" id="tcount-2">0/7</div></div><div class="therapy-items"><div class="therapy-item" onclick="toggleTherapy(this)"><div class="therapy-check"></div><div class="therapy-item-content"><div class="therapy-item-label">Complete an EAL intro course<span class="therapy-tag-pill tag-paid">~$200–500</span></div></div></div><div class="therapy-item" onclick="toggleTherapy(this)"><div class="therapy-check"></div><div class="therapy-item-content"><div class="therapy-item-label">Volunteer at a local therapeutic riding center<span class="therapy-tag-pill tag-free">Free</span></div></div></div><div class="therapy-item" onclick="toggleTherapy(this)"><div class="therapy-check"></div><div class="therapy-item-content"><div class="therapy-item-label">Complete horse temperament evaluation<span class="therapy-tag-pill tag-key">Key Step</span></div></div></div><div class="therapy-item" onclick="toggleTherapy(this)"><div class="therapy-check"></div><div class="therapy-item-content"><div class="therapy-item-label">Study natural horsemanship principles<span class="therapy-tag-pill tag-free">Free</span></div></div></div><div class="therapy-item" onclick="toggleTherapy(this)"><div class="therapy-check"></div><div class="therapy-item-content"><div class="therapy-item-label">Research liability insurance<span class="therapy-tag-pill tag-paid">~$300–500/yr</span></div></div></div><div class="therapy-item" onclick="toggleTherapy(this)"><div class="therapy-check"></div><div class="therapy-item-content"><div class="therapy-item-label">Connect with a licensed mental health professional<span class="therapy-tag-pill tag-key">Partnership</span></div></div></div><div class="therapy-item" onclick="toggleTherapy(this)"><div class="therapy-check"></div><div class="therapy-item-content"><div class="therapy-item-label">Document horse training progress<span class="therapy-tag-pill tag-free">Free</span></div></div></div></div></div>
+    <div class="phase-block" id="tphase3"><div class="phase-header-row"><div class="phase-marker">3</div><div class="phase-info-wrap"><div class="phase-timeline-lbl">Month 12 — Month 18</div><div class="phase-title-txt">Building Your Practice</div></div><div class="phase-count-badge" id="tcount-3">0/6</div></div><div class="therapy-items"><div class="therapy-item" onclick="toggleTherapy(this)"><div class="therapy-check"></div><div class="therapy-item-content"><div class="therapy-item-label">Complete EAGALA foundational training<span class="therapy-tag-pill tag-paid">~$1,000–1,500</span></div></div></div><div class="therapy-item" onclick="toggleTherapy(this)"><div class="therapy-check"></div><div class="therapy-item-content"><div class="therapy-item-label">Shadow equine therapy practitioners<span class="therapy-tag-pill tag-free">Free</span></div></div></div><div class="therapy-item" onclick="toggleTherapy(this)"><div class="therapy-check"></div><div class="therapy-item-content"><div class="therapy-item-label">Design groundwork based activities<span class="therapy-tag-pill tag-key">Creative</span></div></div></div><div class="therapy-item" onclick="toggleTherapy(this)"><div class="therapy-check"></div><div class="therapy-item-content"><div class="therapy-item-label">Consult a lawyer about liability<span class="therapy-tag-pill tag-paid">~$100–300</span></div></div></div><div class="therapy-item" onclick="toggleTherapy(this)"><div class="therapy-check"></div><div class="therapy-item-content"><div class="therapy-item-label">Identify your target population<span class="therapy-tag-pill tag-key">Focus</span></div></div></div><div class="therapy-item" onclick="toggleTherapy(this)"><div class="therapy-check"></div><div class="therapy-item-content"><div class="therapy-item-label">Attend an equine therapy conference<span class="therapy-tag-pill tag-paid">~$200–500</span></div></div></div></div></div>
+    <div class="phase-block" id="tphase4"><div class="phase-header-row"><div class="phase-marker">4</div><div class="phase-info-wrap"><div class="phase-timeline-lbl">Month 18 — Year 2+</div><div class="phase-title-txt">Launching & Growing</div></div><div class="phase-count-badge" id="tcount-4">0/6</div></div><div class="therapy-items"><div class="therapy-item" onclick="toggleTherapy(this)"><div class="therapy-check"></div><div class="therapy-item-content"><div class="therapy-item-label">Partner with an existing therapy center<span class="therapy-tag-pill tag-key">Collaboration</span></div></div></div><div class="therapy-item" onclick="toggleTherapy(this)"><div class="therapy-check"></div><div class="therapy-item-content"><div class="therapy-item-label">Formalize liability waivers<span class="therapy-tag-pill tag-paid">~$200–400</span></div></div></div><div class="therapy-item" onclick="toggleTherapy(this)"><div class="therapy-check"></div><div class="therapy-item-content"><div class="therapy-item-label">Run pilot sessions with trusted friends<span class="therapy-tag-pill tag-free">Free</span></div></div></div><div class="therapy-item" onclick="toggleTherapy(this)"><div class="therapy-check"></div><div class="therapy-item-content"><div class="therapy-item-label">Pursue continuing education annually<span class="therapy-tag-pill tag-paid">Ongoing</span></div></div></div><div class="therapy-item" onclick="toggleTherapy(this)"><div class="therapy-check"></div><div class="therapy-item-content"><div class="therapy-item-label">Document and evaluate sessions<span class="therapy-tag-pill tag-free">Free</span></div></div></div><div class="therapy-item" onclick="toggleTherapy(this)"><div class="therapy-check"></div><div class="therapy-item-content"><div class="therapy-item-label">Explore grant funding options<span class="therapy-tag-pill tag-free">Free to research</span></div></div></div></div></div>
+    <div class="therapy-quote"><p>"The horse is a mirror to your soul — and sometimes you might not like what you see.<br>Other times, it's the most beautiful thing you've ever seen."<br><span style="font-size:13px;font-style:normal;font-family:'DM Mono',monospace;color:var(--muted)">— Buck Brannaman</span></p></div>
+    <div style="text-align:center;margin-top:16px"><button class="reset-btn" onclick="resetTherapy()">Reset Progress</button></div>
+  </div>
+  <div class="footer">Shariti's Command Center · 🌙</div>
+</div>
 
-function addLine(listId, totalId) {
-  const list = document.getElementById(listId);
-  const line = makeLine('', 0, '', totalId);
-  list.appendChild(line);
-  line.querySelector('.budget-label-input').focus();
-}
+<!-- LOG MODAL -->
+<div class="log-modal-overlay" id="logModal" onclick="closeModal(event)">
+  <div class="log-modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Log Day</div>
+    <div class="modal-date-lbl" id="modal-date-lbl"></div>
+    <div class="modal-label">Activity Type</div>
+    <div class="type-grid">
+      <div class="type-btn" onclick="selectType('lesson-l')">🟢 Lesson<br><small>Laken</small></div>
+      <div class="type-btn" onclick="selectType('lesson-b')">🟣 Lesson<br><small>Brooke</small></div>
+      <div class="type-btn" onclick="selectType('jump')">🟡 Jump<br><small>Course</small></div>
+      <div class="type-btn" onclick="selectType('flat')">⬜ Flat<br><small>Work</small></div>
+      <div class="type-btn" onclick="selectType('grid')">🟩 Grid<br><small>Work</small></div>
+      <div class="type-btn" onclick="selectType('ground')">🔴 Ground<br><small>Work</small></div>
+      <div class="type-btn" onclick="selectType('hack')">🟤 Hack/<br><small>Trail</small></div>
+      <div class="type-btn" onclick="selectType('darian')">👤 Darian<br><small>Rode</small></div>
+      <div class="type-btn" onclick="selectType('rest')">💤 Rest/<br><small>Day Off</small></div>
+    </div>
+    <div class="modal-label">Notes</div>
+    <textarea class="modal-notes" id="modal-notes" placeholder="What did you work on? How did it go?"></textarea>
+    <div class="modal-actions">
+      <button class="modal-save" onclick="saveLogEntry()">Save</button>
+      <button class="modal-clear" onclick="clearLogEntry()">Clear</button>
+      <button class="modal-cancel" onclick="closeModalDirect()">Cancel</button>
+    </div>
+  </div>
+</div>
 
-function populate(listId, totalId, items) {
-  const list = document.getElementById(listId);
-  items.forEach(([l,a,n]) => list.appendChild(makeLine(l, a, n||'', totalId)));
-  recalcTotal(totalId);
-}
+<script>
+const SUPABASE_URL='https://kfxqqjydkaykebbwlbbh.supabase.co';
+const SUPABASE_KEY='sb_publishable_roBhQRgwLnnr-n9x2hZpbw_S9JJ_mI3';
 
-const base = [
-  ['Board (incl. feeding fee)', 425, ''],
-  ['Purina Enrich Plus (TBD)', 33, '~1 bag/month'],
-  ['Metamucil · 7 days on/3 weeks off', 10, ''],
-  ['Farrier · every 5 weeks', 43, ''],
-  ['Insurance · Hartford', 31, ''],
-];
+async function sbGet(key){try{const r=await fetch(`${SUPABASE_URL}/rest/v1/user_data?key=eq.${encodeURIComponent(key)}&select=value`,{headers:{'apikey':SUPABASE_KEY,'Authorization':`Bearer ${SUPABASE_KEY}`}});const d=await r.json();return d&&d[0]?JSON.parse(d[0].value):null;}catch(e){return null;}}
+async function sbSet(key,value){try{await fetch(`${SUPABASE_URL}/rest/v1/user_data`,{method:'POST',headers:{'apikey':SUPABASE_KEY,'Authorization':`Bearer ${SUPABASE_KEY}`,'Content-Type':'application/json','Prefer':'resolution=merge-duplicates'},body:JSON.stringify({key,value:JSON.stringify(value)})});}catch(e){}}
 
-populate('fixed-list','fixed-total',[
-  ['Auto payment', 667, 'JP Morgan Chase'],
-  ['Auto insurance · Progressive', 143, 'Renews Nov 16, 2026'],
-  ['Student loans', 99, ''],
-  ['Taxes', 100, ''],
-  ['Phone · Mint Mobile', 43.13, '$129.39 every 3 months'],
-  ['Tolls', 120, ''],
-  ['Apple Music', 10.99, ''],
-  ['Apple TV', 12.99, 'Cancel end of F1 season'],
-  ['iCloud', 9.99, ''],
-  ['Monarch Budget', 14.99, ''],
-  ['Wyze Cam Plus', 9.99, ''],
-]);
-populate('horse-summer-list','horse-summer-total',[...base,['Hay · T/A + Coastal · ~12–14 bales', 162, 'Horstmeyer Farm']]);
-populate('horse-fall-list','horse-fall-total',[...base,['Hay · T/A + Coastal · ~14–16 bales', 189, 'Horstmeyer Farm']]);
-populate('horse-winter-list','horse-winter-total',[...base,['Hay · T/A + Coastal · ~16–18 bales', 216, 'Horstmeyer Farm']]);
-populate('horse-spring-list','horse-spring-total',[...base,['Hay · T/A + Coastal · ~14–16 bales', 189, 'Horstmeyer Farm']]);
-populate('flex-list','flex-total',[
-  ['Groceries', 300, ''],
-  ['Dining & Bars', 150, ''],
-  ['Shopping', 150, ''],
-  ['Horse miscellaneous', 75, 'Tack, supplies, extras'],
-]);
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0);}
 
-// ═══════════════════════════════════════
-// SHOW NAMES — Supabase
-// ═══════════════════════════════════════
-async function loadShowName() {
-  const el = document.getElementById('show-name-sync');
-  el.textContent = 'Syncing...';
-  const saved = await sbGet('show_name_selected');
-  if (saved) {
-    document.querySelectorAll('.show-name-item').forEach(item => {
-      item.classList.toggle('selected', item.dataset.name === saved);
-    });
-  }
-  el.textContent = saved ? `✓ Saved: ${saved}` : 'Tap to select a favorite';
-}
+// BUDGET
+function recalcTotal(tid){const el=document.getElementById(tid);if(!el)return;const card=el.closest('.card')||el.parentElement;let s=0;card.querySelectorAll('.budget-amount-input').forEach(i=>{s+=parseFloat(i.value)||0;});el.textContent='$'+s.toFixed(2);}
+function makeLine(label,amount,note,tid){const line=document.createElement('div');line.className='budget-line';line.innerHTML=`<div class="budget-label-wrap"><input class="budget-label-input" type="text" value="${label}" placeholder="Expense name"><input class="budget-note-input" type="text" value="${note||''}" placeholder="Note (optional)"></div><input class="budget-amount-input" type="number" step="0.01" value="${amount}" placeholder="0.00"><button class="delete-btn">×</button>`;line.querySelector('.budget-amount-input').addEventListener('input',()=>recalcTotal(tid));line.querySelector('.delete-btn').addEventListener('click',()=>{line.remove();recalcTotal(tid);});return line;}
+function addLine(lid,tid){const list=document.getElementById(lid);const line=makeLine('',0,'',tid);list.appendChild(line);line.querySelector('.budget-label-input').focus();}
+function populate(lid,tid,items){const list=document.getElementById(lid);items.forEach(([l,a,n])=>list.appendChild(makeLine(l,a,n||'',tid)));recalcTotal(tid);}
 
-async function selectShowName(item) {
-  const name = item.dataset.name;
-  const wasSelected = item.classList.contains('selected');
-  document.querySelectorAll('.show-name-item').forEach(i => i.classList.remove('selected'));
-  if (!wasSelected) {
-    item.classList.add('selected');
-    await sbSet('show_name_selected', name);
-    document.getElementById('show-name-sync').textContent = `✓ Saved: ${name}`;
+populate('fixed-list','fixed-total',[['Auto payment',667,'JP Morgan Chase'],['Auto insurance · Progressive',143,'Renews Nov 16, 2026'],['Student loans',99,''],['Taxes',100,''],['Phone · Mint Mobile',43.13,'$129.39 every 3 months'],['Tolls',120,''],['Apple Music',10.99,''],['Apple TV',12.99,'Cancel end of F1 season'],['iCloud',9.99,''],['Monarch Budget',14.99,''],['Wyze Cam Plus',9.99,'']]);
+populate('horse-list','horse-total',[['Lease / board',500,'Includes board · Jesper'],['Farrier',50,'Every 5 weeks averaged'],['Extra hay',50,'Supplement to barn hay'],['Vet (averaged)',40,'Billed as incurred'],['Laken · 6 lessons',300,'$50/lesson'],['Brooke · 2 lessons',190,'$95/lesson']]);
+populate('flex-list','flex-total',[['Groceries',300,''],['Dining & Bars',150,''],['Shopping',150,''],['Horse miscellaneous',75,'Tack, supplies, extras']]);
+
+// VIEW TOGGLE
+let calView='week'; // 'week' or 'month'
+
+function toggleCalView(){
+  calView = calView==='week' ? 'month' : 'week';
+  const btn = document.getElementById('view-toggle');
+  const weekWrap = document.getElementById('week-nav-wrap');
+  const weekGrid = document.getElementById('week-grid');
+  const monthWrap = document.getElementById('month-grid-wrap');
+  if(calView==='month'){
+    btn.textContent='📋 Week';
+    weekWrap.style.display='none';
+    weekGrid.style.display='none';
+    monthWrap.style.display='block';
+    renderMonthGrid();
   } else {
-    await sbSet('show_name_selected', null);
-    document.getElementById('show-name-sync').textContent = 'Tap to select a favorite';
+    btn.textContent='📅 Month';
+    weekWrap.style.display='flex';
+    weekGrid.style.display='grid';
+    monthWrap.style.display='none';
   }
 }
 
-// ═══════════════════════════════════════
-// THERAPY — Supabase
-// ═══════════════════════════════════════
-function updateTherapyUI() {
-  const phases = [1,2,3,4];
-  let totalAll = 0, totalDone = 0;
-  phases.forEach(n => {
-    const phase = document.getElementById('tphase' + n);
-    const all = phase.querySelectorAll('.therapy-item').length;
-    const done = phase.querySelectorAll('.therapy-item.done').length;
-    document.getElementById('tcount-' + n).textContent = done + '/' + all;
-    if (done === all && all > 0) phase.classList.add('all-done');
-    else phase.classList.remove('all-done');
-    totalAll += all; totalDone += done;
+function renderMonthGrid(){
+  const wrap = document.getElementById('month-grid-wrap');
+  wrap.innerHTML='';
+  const dows=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const dowRow = document.createElement('div');
+  dowRow.className='month-dow-row';
+  dows.forEach(d=>{const h=document.createElement('div');h.className='month-dow-hdr';h.textContent=d;dowRow.appendChild(h);});
+  wrap.appendChild(dowRow);
+
+  const grid = document.createElement('div');
+  grid.className='month-cal-grid';
+
+  const firstDay = new Date(currentYear, currentMonth, 1);
+  const lastDay = new Date(currentYear, currentMonth+1, 0);
+  // Start from Monday
+  let startDow = firstDay.getDay(); // 0=Sun
+  startDow = startDow===0 ? 6 : startDow-1; // Convert to Mon=0
+
+  // Fill leading blanks from prev month
+  for(let i=0;i<startDow;i++){
+    const cell=document.createElement('div');
+    cell.className='month-day-cell other-month';
+    grid.appendChild(cell);
+  }
+
+  for(let d=1;d<=lastDay.getDate();d++){
+    const cellDate=new Date(currentYear,currentMonth,d);
+    const key=dateKey(currentYear,currentMonth,d);
+    const entry=logData[key];
+    const isToday=cellDate.toDateString()===today.toDateString();
+    const isFuture=cellDate>today;
+
+    const cell=document.createElement('div');
+    cell.className='month-day-cell'+(isToday?' today':'')+(isFuture?' future':'');
+    if(!isFuture) cell.onclick=()=>openModal(cellDate);
+
+    let pillHtml='';
+    if(entry&&entry.type&&entry.type!=='rest'){
+      const t=TYPES[entry.type];
+      pillHtml=`<div class="month-day-pill ${t.pill}">${t.short}</div>`;
+    }
+
+    cell.innerHTML=`<div class="month-day-num">${d}</div>${pillHtml}`;
+    grid.appendChild(cell);
+  }
+
+  // Fill trailing blanks
+  const totalCells = startDow + lastDay.getDate();
+  const remainder = totalCells % 7;
+  if(remainder!==0){
+    for(let i=0;i<7-remainder;i++){
+      const cell=document.createElement('div');
+      cell.className='month-day-cell other-month';
+      grid.appendChild(cell);
+    }
+  }
+
+  wrap.appendChild(grid);
+}
+
+// RIDING LOG
+let logData={};
+let currentYear=2026;
+let currentMonth=6; // 0-indexed, 6=July
+let currentWeekStart=null;
+const today=new Date(2026,6,4); // July 4 2026
+
+const TYPES={
+  'lesson-l':{label:'Lesson · Laken',pill:'pill-lesson-l',short:'Laken'},
+  'lesson-b':{label:'Lesson · Brooke',pill:'pill-lesson-b',short:'Brooke'},
+  'jump':{label:'Jump Course',pill:'pill-jump',short:'Jump'},
+  'flat':{label:'Flatwork',pill:'pill-flat',short:'Flat'},
+  'grid':{label:'Grid Work',pill:'pill-grid',short:'Grid'},
+  'ground':{label:'Groundwork',pill:'pill-ground',short:'Ground'},
+  'hack':{label:'Hack / Trail',pill:'pill-hack',short:'Hack'},
+  'darian':{label:'Darian Rode',pill:'pill-darian',short:'Darian'},
+  'rest':{label:'Rest Day',pill:'pill-rest',short:'Rest'},
+};
+
+function dateKey(y,m,d){return `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;}
+
+function getWeekStart(date){const d=new Date(date);const day=d.getDay();const diff=d.getDate()-day+(day===0?-6:1);d.setDate(diff);return d;}
+
+function initWeek(){currentWeekStart=getWeekStart(today);}
+
+function renderCalendar(){
+  const monthNames=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  document.getElementById('month-title').textContent=monthNames[currentMonth]+' '+currentYear;
+
+  // Week label
+  const ws=new Date(currentWeekStart);
+  const we=new Date(ws);we.setDate(we.getDate()+6);
+  document.getElementById('week-label').textContent=`${monthNames[ws.getMonth()].slice(0,3)} ${ws.getDate()} – ${monthNames[we.getMonth()].slice(0,3)} ${we.getDate()}`;
+
+  // Week grid
+  const grid=document.getElementById('week-grid');
+  grid.innerHTML='';
+  const dows=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  for(let i=0;i<7;i++){
+    const cellDate=new Date(currentWeekStart);
+    cellDate.setDate(cellDate.getDate()+i);
+    const key=dateKey(cellDate.getFullYear(),cellDate.getMonth(),cellDate.getDate());
+    const entry=logData[key];
+    const isToday=cellDate.toDateString()===today.toDateString();
+    const isFuture=cellDate>today;
+
+    const cell=document.createElement('div');
+    cell.className='day-cell'+(isToday?' today':'')+(isFuture?' future':'');
+    cell.onclick=()=>openModal(cellDate);
+
+    let pillHtml='<div class="pill-rest">· · ·</div>';
+    let noteHtml='';
+    if(entry&&entry.type){
+      const t=TYPES[entry.type];
+      pillHtml=`<div class="day-type-pill ${t.pill}">${t.short}</div>`;
+      if(entry.notes) noteHtml=`<div class="day-note-preview">${entry.notes}</div>`;
+    }
+
+    cell.innerHTML=`<div class="day-header"><div class="day-dow">${dows[i]}</div><div class="day-num">${cellDate.getDate()}</div></div>${pillHtml}${noteHtml}`;
+    grid.appendChild(cell);
+  }
+
+  updateMonthStats();
+  if(calView==='month') renderMonthGrid();
+}
+
+function updateMonthStats(){
+  const daysInMonth=new Date(currentYear,currentMonth+1,0).getDate();
+  let rides=0,lessons=0;
+  for(let d=1;d<=daysInMonth;d++){
+    const key=dateKey(currentYear,currentMonth,d);
+    const entry=logData[key];
+    const cellDate=new Date(currentYear,currentMonth,d);
+    if(cellDate>today) continue;
+    if(entry&&entry.type&&entry.type!=='rest'){
+      rides++;
+      if(entry.type==='lesson-l'||entry.type==='lesson-b') lessons++;
+    }
+  }
+  const daysElapsed=Math.min(today.getMonth()===currentMonth&&today.getFullYear()===currentYear?today.getDate():daysInMonth,daysInMonth);
+  const restDays=daysElapsed-rides;
+  document.getElementById('stat-rides').textContent=rides;
+  document.getElementById('stat-rest').textContent=Math.max(restDays,0);
+  document.getElementById('stat-lessons').textContent=lessons;
+}
+
+function changeMonth(dir){
+  currentMonth+=dir;
+  if(currentMonth>11){currentMonth=0;currentYear++;}
+  if(currentMonth<0){currentMonth=11;currentYear--;}
+  // Reset week to first week of new month
+  currentWeekStart=getWeekStart(new Date(currentYear,currentMonth,1));
+  renderCalendar();
+}
+
+function changeWeek(dir){
+  const ws=new Date(currentWeekStart);
+  ws.setDate(ws.getDate()+(dir*7));
+  currentWeekStart=ws;
+  // Update month to match week
+  const midWeek=new Date(ws);midWeek.setDate(midWeek.getDate()+3);
+  currentMonth=midWeek.getMonth();
+  currentYear=midWeek.getFullYear();
+  renderCalendar();
+}
+
+// MODAL
+let modalDate=null;
+let selectedType=null;
+
+function openModal(date){
+  modalDate=date;
+  selectedType=null;
+  const key=dateKey(date.getFullYear(),date.getMonth(),date.getDate());
+  const entry=logData[key];
+  const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  document.getElementById('modal-date-lbl').textContent=`${days[date.getDay()]}, ${months[date.getMonth()]} ${date.getDate()}, ${date.getFullYear()}`;
+  document.getElementById('modal-notes').value=entry?entry.notes||'':'';
+  document.querySelectorAll('.type-btn').forEach(b=>b.classList.remove('sel'));
+  if(entry&&entry.type){
+    selectedType=entry.type;
+    const btns=document.querySelectorAll('.type-btn');
+    const types=['lesson-l','lesson-b','jump','flat','grid','ground','hack','darian','rest'];
+    types.forEach((t,i)=>{if(t===entry.type) btns[i].classList.add('sel');});
+  }
+  document.getElementById('logModal').classList.add('open');
+}
+
+function closeModal(e){if(e.target.id==='logModal') closeModalDirect();}
+function closeModalDirect(){document.getElementById('logModal').classList.remove('open');}
+
+function selectType(type){
+  selectedType=type;
+  document.querySelectorAll('.type-btn').forEach(b=>b.classList.remove('sel'));
+  const types=['lesson-l','lesson-b','jump','flat','grid','ground','hack','darian','rest'];
+  const btns=document.querySelectorAll('.type-btn');
+  types.forEach((t,i)=>{if(t===type) btns[i].classList.add('sel');});
+}
+
+async function saveLogEntry(){
+  if(!modalDate||!selectedType) return;
+  const key=dateKey(modalDate.getFullYear(),modalDate.getMonth(),modalDate.getDate());
+  const notes=document.getElementById('modal-notes').value.trim();
+  logData[key]={type:selectedType,notes};
+  closeModalDirect();
+  renderCalendar();
+  await sbSet('riding_log',logData);
+  document.getElementById('log-sync').textContent='✓ Saved';
+  setTimeout(()=>document.getElementById('log-sync').textContent='',2000);
+}
+
+async function clearLogEntry(){
+  if(!modalDate) return;
+  const key=dateKey(modalDate.getFullYear(),modalDate.getMonth(),modalDate.getDate());
+  delete logData[key];
+  closeModalDirect();
+  renderCalendar();
+  await sbSet('riding_log',logData);
+}
+
+async function loadLog(){
+  document.getElementById('log-sync').textContent='Loading...';
+  const saved=await sbGet('riding_log');
+  if(saved) logData=saved;
+  // Pre-populate July entries
+  if(!logData['2026-07-01']) logData['2026-07-01']={type:'lesson-l',notes:'Two jump courses'};
+  if(!logData['2026-07-04']) logData['2026-07-04']={type:'lesson-l',notes:'Grid work'};
+  renderCalendar();
+  document.getElementById('log-sync').textContent='';
+}
+
+// SHOW SAVINGS
+const showData={ocala:0,gohja:150};
+const showTargets={ocala:260,gohja:650};
+
+function updateShowUI(){
+  ['ocala','gohja'].forEach(key=>{
+    const saved=showData[key];const target=showTargets[key];
+    const pct=Math.min((saved/target)*100,100);
+    document.getElementById(key+'-bar').style.width=pct+'%';
+    document.getElementById(key+'-saved').textContent='$'+saved.toFixed(0)+' saved';
+    const rem=Math.max(target-saved,0);
+    document.getElementById(key+'-remaining').textContent=rem>0?'$'+rem.toFixed(0)+' to go':'✅ Fully funded!';
   });
-  const pct = totalAll ? (totalDone / totalAll * 100) : 0;
-  document.getElementById('therapyProgressFill').style.width = pct + '%';
-  document.getElementById('therapyProgressLabel').textContent = totalDone + ' of ' + totalAll + ' complete';
 }
 
-async function saveTherapyProgress() {
-  const items = document.querySelectorAll('.therapy-item');
-  const state = Array.from(items).map(i => i.classList.contains('done'));
-  await sbSet('therapy_progress', state);
-  document.getElementById('therapy-sync').textContent = '✓ Saved to cloud';
-  setTimeout(() => { document.getElementById('therapy-sync').textContent = ''; }, 2000);
+async function loadShowSavings(){
+  const saved=await sbGet('show_savings');
+  if(saved){showData.ocala=saved.ocala||0;showData.gohja=saved.gohja||150;}
+  updateShowUI();document.getElementById('show-sync').textContent='';
 }
 
-async function loadTherapyProgress() {
-  document.getElementById('therapy-sync').textContent = 'Syncing...';
-  const state = await sbGet('therapy_progress');
-  if (state && Array.isArray(state)) {
-    const items = document.querySelectorAll('.therapy-item');
-    items.forEach((item, i) => {
-      if (state[i]) item.classList.add('done');
-      else item.classList.remove('done');
-    });
-  }
-  updateTherapyUI();
-  document.getElementById('therapy-sync').textContent = state ? '✓ Progress loaded' : 'No saved progress yet';
-  setTimeout(() => { document.getElementById('therapy-sync').textContent = ''; }, 2000);
+async function saveShowSavings(){
+  await sbSet('show_savings',showData);
+  document.getElementById('show-sync').textContent='✓ Saved';
+  setTimeout(()=>document.getElementById('show-sync').textContent='',2000);
 }
 
-function toggleTherapy(item) {
+function addToShow(key,amount){showData[key]=Math.min(showData[key]+amount,showTargets[key]);updateShowUI();saveShowSavings();}
+function addToShowCustom(key){const amt=parseFloat(prompt(`Add custom amount to ${key==='ocala'?'Ocala':'GOHJA'} savings:`));if(!isNaN(amt)&&amt>0){showData[key]=Math.min(showData[key]+amt,showTargets[key]);updateShowUI();saveShowSavings();}}
+
+// CHECKLIST
+async function loadChecklist(){
+  const saved=await sbGet('preshow_checklist');
+  if(saved&&Array.isArray(saved)){const items=document.querySelectorAll('#checklist-list .check-item');items.forEach((item,i)=>{if(saved[i])item.classList.add('done');});}
+}
+async function saveChecklist(){
+  const items=document.querySelectorAll('#checklist-list .check-item');
+  const state=Array.from(items).map(i=>i.classList.contains('done'));
+  await sbSet('preshow_checklist',state);
+  document.getElementById('checklist-sync').textContent='✓ Saved';
+  setTimeout(()=>document.getElementById('checklist-sync').textContent='',2000);
+}
+function toggleCheck(item){
   item.classList.toggle('done');
-  updateTherapyUI();
-  saveTherapyProgress();
+  const box=item.querySelector('.check-box');
+  box.textContent=item.classList.contains('done')?'✓':'';
+  saveChecklist();
 }
 
-async function resetTherapy() {
-  if (confirm('Reset all therapy progress?')) {
-    document.querySelectorAll('.therapy-item').forEach(i => i.classList.remove('done'));
-    updateTherapyUI();
-    await sbSet('therapy_progress', []);
-    document.getElementById('therapy-sync').textContent = 'Progress reset';
-  }
-}
+// THERAPY
+function updateTherapyUI(){let total=0,done=0;[1,2,3,4].forEach(n=>{const phase=document.getElementById('tphase'+n);const a=phase.querySelectorAll('.therapy-item').length;const d=phase.querySelectorAll('.therapy-item.done').length;document.getElementById('tcount-'+n).textContent=d+'/'+a;if(d===a&&a>0)phase.classList.add('all-done');else phase.classList.remove('all-done');total+=a;done+=d;});const pct=total?(done/total*100):0;document.getElementById('therapyProgressFill').style.width=pct+'%';document.getElementById('therapyProgressLabel').textContent=done+' of '+total+' complete';}
+async function loadTherapy(){const state=await sbGet('therapy_progress');if(state&&Array.isArray(state)){const items=document.querySelectorAll('.therapy-item');items.forEach((item,i)=>{if(state[i])item.classList.add('done');else item.classList.remove('done');});}updateTherapyUI();}
+async function saveTherapy(){const state=Array.from(document.querySelectorAll('.therapy-item')).map(i=>i.classList.contains('done'));await sbSet('therapy_progress',state);}
+function toggleTherapy(item){item.classList.toggle('done');updateTherapyUI();saveTherapy();}
+async function resetTherapy(){if(confirm('Reset all therapy progress?')){document.querySelectorAll('.therapy-item').forEach(i=>i.classList.remove('done'));updateTherapyUI();await sbSet('therapy_progress',[]);}}
 
-// ═══════════════════════════════════════
+// PIN
+const CORRECT_PIN="4292";
+let pinEntry="";
+function checkPinUnlocked(){if(localStorage.getItem("cc_unlocked")==="yes"){document.getElementById("pin-screen").classList.add("hidden");}}
+function pinPress(n){if(pinEntry.length>=4)return;pinEntry+=String(n);updateDots();if(pinEntry.length===4)verifyPin();}
+function pinDelete(){pinEntry=pinEntry.slice(0,-1);updateDots();document.getElementById("pin-error").textContent="";}
+function updateDots(){for(let i=0;i<4;i++){document.getElementById("dot-"+i).classList.toggle("filled",i<pinEntry.length);}}
+function verifyPin(){if(pinEntry===CORRECT_PIN){localStorage.setItem("cc_unlocked","yes");document.getElementById("pin-screen").classList.add("hidden");}else{document.getElementById("pin-error").textContent="Incorrect PIN · Try again";const dots=document.getElementById("pin-dots");dots.classList.add("shake");setTimeout(()=>{dots.classList.remove("shake");pinEntry="";updateDots();document.getElementById("pin-error").textContent="";},500);}}
+checkPinUnlocked();
+
 // INIT
-// ═══════════════════════════════════════
-loadTherapyProgress();
-loadShowName();
+initWeek();
+loadLog();
+loadShowSavings();
+loadChecklist();
+loadTherapy();
 updateTherapyUI();
 </script>
 </body>
