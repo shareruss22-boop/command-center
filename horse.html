@@ -331,11 +331,11 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
         <div class="lesson-add-btns">
           <a class="lesson-add-btn laken" href="#" onclick="addLesson('Laken');return false;">
             🟢 Lesson with Laken
-            <small>$50 · Opens Google Calendar</small>
+            <small>Opens Google Calendar</small>
           </a>
           <a class="lesson-add-btn brooke" href="#" onclick="addLesson('Brooke');return false;">
             🟣 Lesson with Brooke
-            <small>$95 · Opens Google Calendar</small>
+            <small>Opens Google Calendar</small>
           </a>
         </div>
       </div>
@@ -388,8 +388,17 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
     <div class="section">
       <div class="section-label">Show Savings Tracker</div>
       <div class="sync-status" id="show-sync"></div>
-      <div class="show-item">
-        <div class="show-item-header"><div><div class="show-item-name">Ocala Schooling Trip</div><div class="show-item-date">August 2026 · Majestic Oaks</div></div><div class="show-item-target">$260<small>target</small></div></div>
+      <div class="show-item" id="show-ocala">
+        <div class="show-item-header">
+          <div>
+            <div class="show-item-name" id="ocala-name">Ocala Schooling Trip</div>
+            <div class="show-item-date" id="ocala-date">August 2026 · Majestic Oaks</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px">
+            <div class="show-item-target"><span id="ocala-target-lbl">$260</span><small>target</small></div>
+            <button onclick="openShowEdit('ocala')" style="background:none;border:none;cursor:pointer;font-size:13px;opacity:0.4;transition:opacity 0.2s" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.4">✏️</button>
+          </div>
+        </div>
         <div class="progress-track"><div class="progress-fill" id="ocala-bar" style="width:0%"></div></div>
         <div class="progress-labels"><span class="progress-saved" id="ocala-saved">$0 saved</span><span id="ocala-remaining">$260 to go</span></div>
         <div style="display:flex;gap:8px;margin-top:12px">
@@ -398,8 +407,17 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
           <button class="show-add-btn" onclick="addToShowCustom('ocala')">Custom</button>
         </div>
       </div>
-      <div class="show-item">
-        <div class="show-item-header"><div><div class="show-item-name">GOHJA Show</div><div class="show-item-date">November 2026 · Clarcona Horse Park, Apopka</div></div><div class="show-item-target">$650<small>target</small></div></div>
+      <div class="show-item" id="show-gohja">
+        <div class="show-item-header">
+          <div>
+            <div class="show-item-name" id="gohja-name">GOHJA Show</div>
+            <div class="show-item-date" id="gohja-date">November 2026 · Clarcona Horse Park, Apopka</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px">
+            <div class="show-item-target"><span id="gohja-target-lbl">$650</span><small>target</small></div>
+            <button onclick="openShowEdit('gohja')" style="background:none;border:none;cursor:pointer;font-size:13px;opacity:0.4;transition:opacity 0.2s" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.4">✏️</button>
+          </div>
+        </div>
         <div class="progress-track"><div class="progress-fill" id="gohja-bar" style="width:0%"></div></div>
         <div class="progress-labels"><span class="progress-saved" id="gohja-saved">$0 saved</span><span id="gohja-remaining">$650 to go</span></div>
         <div style="display:flex;gap:8px;margin-top:12px">
@@ -554,6 +572,24 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
   </div>
 </div>
 
+
+<!-- SHOW EDIT MODAL -->
+<div class="modal-overlay" id="showEditModal" onclick="if(event.target===this)closeShowEdit()">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Edit Show</div>
+    <div class="modal-lbl">Show Name</div>
+    <input class="modal-input" id="show-edit-name" type="text" placeholder="e.g. GOHJA Show">
+    <div class="modal-lbl">Date & Location</div>
+    <input class="modal-input" id="show-edit-date" type="text" placeholder="e.g. November 2026 · Clarcona Horse Park">
+    <div class="modal-lbl">Savings Target ($)</div>
+    <input class="modal-input" id="show-edit-target" type="number" placeholder="e.g. 650">
+    <div class="modal-actions">
+      <button class="modal-save" onclick="saveShowEdit()">Save</button>
+      <button class="modal-secondary" onclick="closeShowEdit()">Cancel</button>
+    </div>
+  </div>
+</div>
 <div class="footer">Horse Hub · Jesper 🐴 · Winter Garden Equestrian · 2026</div>
 
 <script>
@@ -818,7 +854,7 @@ let currentLessonTrainer='';
 function addLesson(trainer){
   currentLessonTrainer=trainer;
   document.getElementById('lesson-modal-title').textContent=`Lesson with ${trainer}`;
-  document.getElementById('lesson-modal-sub').textContent=trainer==='Laken'?'$50 · Winter Garden Equestrian':'$95 · Winter Garden Equestrian';
+  document.getElementById('lesson-modal-sub').textContent='Winter Garden Equestrian';
   document.getElementById('lesson-date').value='';
   document.getElementById('lesson-notes').value='';
   document.getElementById('lessonModal').classList.add('open');
@@ -833,10 +869,54 @@ function openGCalForLesson(){
   window.open(url,'_blank');closeLessonModal();
 }
 
+
+// SHOW EDIT
+let editingShow = null;
+let showMeta = {
+  ocala: {name:'Ocala Schooling Trip', date:'August 2026 · Majestic Oaks', target:260},
+  gohja: {name:'GOHJA Show', date:'November 2026 · Clarcona Horse Park, Apopka', target:650}
+};
+async function loadShowMeta(){
+  const s = await sbGet('show_meta');
+  if(s) showMeta = {...showMeta, ...s};
+  applyShowMeta();
+}
+function applyShowMeta(){
+  ['ocala','gohja'].forEach(k=>{
+    const m = showMeta[k];
+    showTargets[k] = m.target;
+    document.getElementById(k+'-name').textContent = m.name;
+    document.getElementById(k+'-date').textContent = m.date;
+    document.getElementById(k+'-target-lbl').textContent = '$'+m.target;
+  });
+  updateShowUI();
+}
+function openShowEdit(key){
+  editingShow = key;
+  const m = showMeta[key];
+  document.getElementById('show-edit-name').value = m.name;
+  document.getElementById('show-edit-date').value = m.date;
+  document.getElementById('show-edit-target').value = m.target;
+  document.getElementById('showEditModal').classList.add('open');
+}
+function closeShowEdit(){ document.getElementById('showEditModal').classList.remove('open'); }
+async function saveShowEdit(){
+  if(!editingShow) return;
+  const name = document.getElementById('show-edit-name').value.trim();
+  const date = document.getElementById('show-edit-date').value.trim();
+  const target = parseFloat(document.getElementById('show-edit-target').value);
+  if(!name || isNaN(target)) return;
+  showMeta[editingShow] = {name, date, target};
+  applyShowMeta();
+  closeShowEdit();
+  await sbSet('show_meta', showMeta);
+  syncMsg('show-sync');
+}
+
 // SHOW SAVINGS
 const showData={ocala:0,gohja:150};const showTargets={ocala:260,gohja:650};
 function updateShowUI(){['ocala','gohja'].forEach(k=>{const s=showData[k];const t=showTargets[k];const pct=Math.min((s/t)*100,100);document.getElementById(k+'-bar').style.width=pct+'%';document.getElementById(k+'-saved').textContent='$'+s.toFixed(0)+' saved';const r=Math.max(t-s,0);document.getElementById(k+'-remaining').textContent=r>0?'$'+r.toFixed(0)+' to go':'✅ Fully funded!';});}
-async function loadShowSavings(){const s=await sbGet('show_savings');if(s){showData.ocala=s.ocala||0;showData.gohja=s.gohja||150;}updateShowUI();}
+async function loadShowSavings(){const s=await sbGet('show_savings');if(s){showData.ocala=s.ocala||0;showData.gohja=s.gohja||150;}await loadShowMeta();updateShowUI();}
 async function saveShowSavings(){await sbSet('show_savings',showData);syncMsg('show-sync');}
 function addToShow(k,a){showData[k]=Math.min(showData[k]+a,showTargets[k]);updateShowUI();saveShowSavings();}
 function addToShowCustom(k){const a=parseFloat(prompt('Add custom amount:'));if(!isNaN(a)&&a>0){showData[k]=Math.min(showData[k]+a,showTargets[k]);updateShowUI();saveShowSavings();}}

@@ -328,6 +328,29 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
     </div>
     <div class="section"><div class="section-label">Fixed Monthly Expenses</div><div class="card"><div class="budget-list" id="fixed-list"></div><button class="add-line-btn" onclick="addLine('fixed-list','fixed-total')"><span class="plus">+</span> Add expense</button><div class="total-row"><span class="total-label">Total Fixed</span><span class="total-val" id="fixed-total">$0.00</span></div></div></div>
     <div class="section"><div class="section-label">Horse Budget · Monthly</div><div class="card"><div class="budget-list" id="horse-list"></div><button class="add-line-btn" onclick="addLine('horse-list','horse-total')"><span class="plus">+</span> Add item</button><div class="total-row"><span class="total-label">Horse Total</span><span class="total-val" id="horse-total">$0.00</span></div></div></div>
+    <div class="section">
+      <div class="section-label">Lesson Spending · This Month</div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:700;color:var(--earth)">Monthly Lesson Total</div>
+          <span class="badge badge-amber" id="lesson-month-label">July 2026</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px dashed var(--border)">
+          <span style="color:var(--muted);font-size:15px">Laken lessons</span>
+          <span style="font-family:'DM Mono',monospace;font-size:15px;font-weight:500;color:var(--ink)" id="laken-count">0 lessons · $0</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px dashed var(--border)">
+          <span style="color:var(--muted);font-size:15px">Brooke lessons</span>
+          <span style="font-family:'DM Mono',monospace;font-size:15px;font-weight:500;color:var(--ink)" id="brooke-count">0 lessons · $0</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 0 4px;border-top:2px solid var(--border);margin-top:4px">
+          <span style="font-size:17px;font-weight:700;color:var(--ink)">Total Spent</span>
+          <span style="font-family:'DM Mono',monospace;font-size:19px;font-weight:500;color:var(--earth)" id="lesson-total-spent">$0</span>
+        </div>
+        <div style="font-size:11px;color:var(--muted);font-family:'DM Mono',monospace;margin-top:10px;text-align:right;letter-spacing:0.06em">Based on riding log · Laken $50 · Brooke $95</div>
+      </div>
+    </div>
+
     <div class="section"><div class="section-label">Flexible Spending</div><div class="card"><div class="budget-list" id="flex-list"></div><button class="add-line-btn" onclick="addLine('flex-list','flex-total')"><span class="plus">+</span> Add category</button><div class="total-row"><span class="total-label">Total Flexible</span><span class="total-val" id="flex-total">$0.00</span></div></div></div>
     <div class="section">
       <div class="section-label">Savings & Goals</div>
@@ -840,8 +863,33 @@ function updateDots(){for(let i=0;i<4;i++){document.getElementById("dot-"+i).cla
 function verifyPin(){if(pinEntry===CORRECT_PIN){localStorage.setItem("cc_unlocked","yes");document.getElementById("pin-screen").classList.add("hidden");}else{document.getElementById("pin-error").textContent="Incorrect PIN · Try again";const dots=document.getElementById("pin-dots");dots.classList.add("shake");setTimeout(()=>{dots.classList.remove("shake");pinEntry="";updateDots();document.getElementById("pin-error").textContent="";},500);}}
 checkPinUnlocked();
 
+
+// LESSON TALLY (private - command center only)
+async function calcLessonTally(){
+  const logData = await sbGet('riding_log');
+  if(!logData) return;
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = now.getMonth();
+  const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  document.getElementById('lesson-month-label').textContent = months[month] + ' ' + year;
+  let laken = 0, brooke = 0;
+  const daysInMonth = new Date(year, month+1, 0).getDate();
+  for(let d=1;d<=daysInMonth;d++){
+    const key = year+'-'+String(month+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+    const entry = logData[key];
+    if(!entry) continue;
+    if(entry.type === 'lesson-l') laken++;
+    if(entry.type === 'lesson-b') brooke++;
+  }
+  document.getElementById('laken-count').textContent = laken+' lesson'+(laken!==1?'s':'')+' · $'+(laken*50);
+  document.getElementById('brooke-count').textContent = brooke+' lesson'+(brooke!==1?'s':'')+' · $'+(brooke*95);
+  document.getElementById('lesson-total-spent').textContent = '$'+(laken*50 + brooke*95);
+}
+
 // INIT
 initWeek();
+calcLessonTally();
 loadLog();
 loadShowSavings();
 loadChecklist();
