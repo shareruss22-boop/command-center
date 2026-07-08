@@ -196,6 +196,23 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 .vet-del-btn{background:none;border:none;cursor:pointer;color:var(--muted);font-size:16px;opacity:0.4;transition:all 0.2s}
 .vet-del-btn:hover{opacity:1;color:var(--rust)}
 .add-vet-btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 16px;cursor:pointer;font-size:14px;font-weight:500;color:var(--forest);background:none;border:1px dashed var(--border);border-radius:12px;font-family:'Jost',sans-serif;width:100%;transition:all 0.2s;margin-top:8px}
+.deworm-item{display:flex;align-items:flex-start;gap:14px;background:var(--warm-white);border:1px solid var(--border);border-radius:12px;padding:16px;transition:all 0.2s;box-shadow:0 2px 8px var(--shadow);margin-bottom:10px}
+.deworm-item.checked{background:var(--forest-pale);border-color:var(--forest-muted)}
+.deworm-checkbox{width:26px;height:26px;min-width:26px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;transition:all 0.2s;font-size:13px;font-weight:600;cursor:pointer;margin-top:2px;flex-shrink:0}
+.checked-box{background:var(--forest);border-color:var(--forest);color:#fff}
+.unchecked-box{background:transparent}
+.deworm-item.checked .deworm-checkbox{background:var(--forest);border-color:var(--forest);color:#fff}
+.deworm-body{flex:1;display:flex;flex-direction:column;gap:8px}
+.deworm-top{display:flex;justify-content:space-between;align-items:center}
+.deworm-label{font-size:16px;font-weight:500;color:var(--ink)}
+.deworm-item.checked .deworm-label{color:var(--forest)}
+.deworm-date{font-family:'DM Mono',monospace;font-size:12px;color:var(--muted)}
+.deworm-item.checked .deworm-date{color:var(--forest-muted)}
+.deworm-note-row{width:100%}
+.deworm-note-input{width:100%;padding:8px 12px;border:1px solid var(--border);border-radius:8px;font-family:'Jost',sans-serif;font-size:13px;color:var(--ink);background:var(--cream);outline:none;transition:all 0.2s}
+.deworm-note-input:focus{border-color:var(--forest-muted);background:var(--warm-white)}
+.deworm-item.checked .deworm-note-input{background:var(--forest-pale)}
+.deworm-list{display:flex;flex-direction:column;gap:0}
 .add-vet-btn:hover{border-color:var(--forest);background:var(--forest-pale)}
 
 /* TO DO */
@@ -438,11 +455,55 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
       <div class="section-label">Dewormer Schedule 🪱</div>
       <div class="sync-status" id="deworm-sync"></div>
       <div class="card">
-        <div class="deworm-list">
-          <div class="deworm-item checked" onclick="toggleDeworm(this)"><div class="deworm-checkbox">✓</div><div class="deworm-label">April 2026</div><div class="deworm-date">Completed</div></div>
-          <div class="deworm-item" onclick="toggleDeworm(this)"><div class="deworm-checkbox"></div><div class="deworm-label">July 2026</div><div class="deworm-date">Due now</div></div>
-          <div class="deworm-item" onclick="toggleDeworm(this)"><div class="deworm-checkbox"></div><div class="deworm-label">October 2026</div><div class="deworm-date">Due Oct 1</div></div>
-          <div class="deworm-item" onclick="toggleDeworm(this)"><div class="deworm-checkbox"></div><div class="deworm-label">January 2027</div><div class="deworm-date">Due Jan 1</div></div>
+        <div class="deworm-list" id="deworm-list">
+          <div class="deworm-item" data-period="April 2026" data-due="Completed">
+            <div class="deworm-checkbox checked-box">✓</div>
+            <div class="deworm-body">
+              <div class="deworm-top">
+                <div class="deworm-label">April 2026</div>
+                <div class="deworm-date">Completed</div>
+              </div>
+              <div class="deworm-note-row">
+                <input class="deworm-note-input" type="text" placeholder="Date used · Wormer brand/type..." value="">
+              </div>
+            </div>
+          </div>
+          <div class="deworm-item" data-period="July 2026" data-due="Due now">
+            <div class="deworm-checkbox unchecked-box"></div>
+            <div class="deworm-body">
+              <div class="deworm-top">
+                <div class="deworm-label">July 2026</div>
+                <div class="deworm-date">Due now</div>
+              </div>
+              <div class="deworm-note-row">
+                <input class="deworm-note-input" type="text" placeholder="Date used · Wormer brand/type...">
+              </div>
+            </div>
+          </div>
+          <div class="deworm-item" data-period="October 2026" data-due="Due Oct 1">
+            <div class="deworm-checkbox unchecked-box"></div>
+            <div class="deworm-body">
+              <div class="deworm-top">
+                <div class="deworm-label">October 2026</div>
+                <div class="deworm-date">Due Oct 1</div>
+              </div>
+              <div class="deworm-note-row">
+                <input class="deworm-note-input" type="text" placeholder="Date used · Wormer brand/type...">
+              </div>
+            </div>
+          </div>
+          <div class="deworm-item" data-period="January 2027" data-due="Due Jan 1">
+            <div class="deworm-checkbox unchecked-box"></div>
+            <div class="deworm-body">
+              <div class="deworm-top">
+                <div class="deworm-label">January 2027</div>
+                <div class="deworm-date">Due Jan 1</div>
+              </div>
+              <div class="deworm-note-row">
+                <input class="deworm-note-input" type="text" placeholder="Date used · Wormer brand/type...">
+              </div>
+            </div>
+          </div>
         </div>
         <div class="warn-box"><span>⚠️</span><span>Last dewormed April 2026 · Quarterly rotational program · Next due July 2026</span></div>
       </div>
@@ -924,14 +985,44 @@ function addToShowCustom(k){const a=parseFloat(prompt('Add custom amount:'));if(
 // DEWORMER
 async function loadDeworm(){
   const s=await sbGet('jesper_deworm');
-  if(s&&Array.isArray(s)){const items=document.querySelectorAll('.deworm-item');items.forEach((item,i)=>{if(s[i]){item.classList.add('checked');item.querySelector('.deworm-checkbox').textContent='✓';}});}
+  if(s&&Array.isArray(s)){
+    const items=document.querySelectorAll('.deworm-item');
+    items.forEach((item,i)=>{
+      if(!s[i]) return;
+      if(s[i].checked){
+        item.classList.add('checked');
+        const box=item.querySelector('.deworm-checkbox');
+        box.classList.remove('unchecked-box');
+        box.classList.add('checked-box');
+        box.textContent='✓';
+      }
+      if(s[i].note) item.querySelector('.deworm-note-input').value=s[i].note;
+    });
+  }
 }
 async function saveDeworm(){
   const items=document.querySelectorAll('.deworm-item');
-  await sbSet('jesper_deworm',Array.from(items).map(i=>i.classList.contains('checked')));
+  const state=Array.from(items).map(item=>({
+    checked:item.classList.contains('checked'),
+    note:item.querySelector('.deworm-note-input').value.trim()
+  }));
+  await sbSet('jesper_deworm',state);
   syncMsg('deworm-sync');
 }
-function toggleDeworm(item){item.classList.toggle('checked');item.querySelector('.deworm-checkbox').textContent=item.classList.contains('checked')?'✓':'';saveDeworm();}
+function toggleDewormItem(box){
+  const item=box.closest('.deworm-item');
+  item.classList.toggle('checked');
+  if(item.classList.contains('checked')){
+    box.classList.remove('unchecked-box');
+    box.classList.add('checked-box');
+    box.textContent='✓';
+  } else {
+    box.classList.remove('checked-box');
+    box.classList.add('unchecked-box');
+    box.textContent='';
+  }
+  saveDeworm();
+}
 
 // VET
 let vetEntries=[];let vetStatus='past';
@@ -1010,6 +1101,14 @@ loadShowSavings();
 loadDeworm();
 loadVetEntries();
 loadTodo();
+
+// Wire up deworm checkboxes and note inputs
+document.querySelectorAll('.deworm-item').forEach(item=>{
+  const box=item.querySelector('.deworm-checkbox');
+  box.addEventListener('click',()=>toggleDewormItem(box));
+  const noteInput=item.querySelector('.deworm-note-input');
+  noteInput.addEventListener('change',()=>saveDeworm());
+});
 </script>
 </body>
 </html>
