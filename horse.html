@@ -119,6 +119,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 .day-type-pill{font-size:8px;font-weight:600;border-radius:4px;padding:2px 4px;text-align:center;line-height:1.3;margin-bottom:2px}
 .pill-lesson-l{background:#D6E8D6;color:var(--forest)}
 .pill-lesson-b{background:rgba(107,63,160,0.15);color:#6B3FA0}
+.pill-lesson-o{background:rgba(107,140,190,0.2);color:var(--forest)}
 .pill-jump{background:#F0E4C8;color:var(--hay-dark)}
 .pill-flat{background:#EDE5D8;color:var(--earth)}
 .pill-grid{background:rgba(122,158,126,0.2);color:#4A7A50}
@@ -150,7 +151,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 .lesson-add-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:16px 12px;background:var(--warm-white);border:1.5px solid var(--border);border-radius:14px;cursor:pointer;font-size:15px;font-weight:600;color:var(--ink);text-decoration:none;transition:all 0.2s;font-family:'Jost',sans-serif;text-align:center}
 .lesson-add-btn:hover{border-color:var(--forest);background:var(--forest-pale);color:var(--forest)}
 .lesson-add-btn.laken{border-left:3px solid var(--forest)}
-.lesson-add-btn.brooke{border-left:3px solid #6B3FA0}
+.lesson-add-btn.other{border-left:3px solid var(--forest-muted)}
 .lesson-add-btn small{font-size:12px;color:var(--muted);font-weight:400}
 
 /* SHOW SAVINGS */
@@ -350,8 +351,8 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
             🟢 Lesson with Laken
             <small>Opens Google Calendar</small>
           </a>
-          <a class="lesson-add-btn brooke" href="#" onclick="addLesson('Brooke');return false;">
-            🟣 Lesson with Brooke
+          <a class="lesson-add-btn other" href="#" onclick="addLesson('Other');return false;">
+            🔵 Other Trainer
             <small>Opens Google Calendar</small>
           </a>
         </div>
@@ -376,6 +377,10 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
             <button class="month-nav-btn" onclick="changeMonth(-1)">‹ Prev</button>
             <div class="month-title" id="month-title"></div>
             <button class="month-nav-btn" onclick="changeMonth(1)">Next ›</button>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+            <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted)" id="stats-period-label">This Week</div>
+            <button onclick="toggleStatsPeriod()" id="stats-toggle" style="background:none;border:1px solid var(--border);border-radius:8px;padding:4px 12px;cursor:pointer;font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);transition:all 0.2s">View Month</button>
           </div>
           <div class="month-summary">
             <div class="summary-stat"><span class="summary-val" id="stat-rides">0</span><div class="summary-lbl">Ride days</div></div>
@@ -542,7 +547,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
     <div class="modal-lbl">Activity Type</div>
     <div class="type-grid">
       <div class="type-btn" onclick="selectType('lesson-l')">🟢 Lesson<br><small>Laken</small></div>
-      <div class="type-btn" onclick="selectType('lesson-b')">🟣 Lesson<br><small>Brooke</small></div>
+      <div class="type-btn" onclick="selectType('lesson-o')">🔵 Lesson<br><small>Other</small></div>
       <div class="type-btn" onclick="selectType('jump')">🟡 Jump<br><small>Course</small></div>
       <div class="type-btn" onclick="selectType('flat')">⬜ Flat<br><small>Work</small></div>
       <div class="type-btn" onclick="selectType('grid')">🟩 Grid<br><small>Work</small></div>
@@ -570,7 +575,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
     <div class="modal-lbl">Activity Type</div>
     <div class="type-grid">
       <div class="type-btn sched-btn" onclick="selectSchedType('lesson-l')">🟢 Lesson<br><small>Laken</small></div>
-      <div class="type-btn sched-btn" onclick="selectSchedType('lesson-b')">🟣 Lesson<br><small>Brooke</small></div>
+      <div class="type-btn sched-btn" onclick="selectSchedType('lesson-o')">🔵 Lesson<br><small>Other</small></div>
       <div class="type-btn sched-btn" onclick="selectSchedType('jump')">🟡 Jump<br><small>Course</small></div>
       <div class="type-btn sched-btn" onclick="selectSchedType('flat')">⬜ Flat<br><small>Work</small></div>
       <div class="type-btn sched-btn" onclick="selectSchedType('grid')">🟩 Grid<br><small>Work</small></div>
@@ -733,7 +738,7 @@ let logData={};
 let currentYear=today.getFullYear();let currentMonth=today.getMonth();let currentWeekStart=null;let calView='week';
 const TYPES={
   'lesson-l':{pill:'pill-lesson-l',short:'Laken',label:'Lesson · Laken'},
-  'lesson-b':{pill:'pill-lesson-b',short:'Brooke',label:'Lesson · Brooke'},
+  'lesson-o':{pill:'pill-lesson-o',short:'Other',label:'Lesson · Other Trainer'},
   'jump':{pill:'pill-jump',short:'Jump',label:'Jump Course'},
   'flat':{pill:'pill-flat',short:'Flat',label:'Flatwork'},
   'grid':{pill:'pill-grid',short:'Grid',label:'Grid Work'},
@@ -778,16 +783,37 @@ function renderCalendar(){
   updateMonthStats();if(calView==='month')renderMonthGrid();
 }
 
+let statsPeriod='week';
+function toggleStatsPeriod(){
+  statsPeriod=statsPeriod==='week'?'month':'week';
+  const btn=document.getElementById('stats-toggle');
+  const lbl=document.getElementById('stats-period-label');
+  if(statsPeriod==='month'){btn.textContent='View Week';lbl.textContent='This Month';}
+  else{btn.textContent='View Month';lbl.textContent='This Week';}
+  updateMonthStats();
+}
 function updateMonthStats(){
-  const dim=new Date(currentYear,currentMonth+1,0).getDate();
-  let rides=0,lessons=0;
-  for(let d=1;d<=dim;d++){
-    const key=dateKey(currentYear,currentMonth,d);const entry=logData[key];
-    const cd=new Date(currentYear,currentMonth,d);cd.setHours(0,0,0,0);
-    if(cd>today)continue;
-    if(entry&&entry.type&&entry.type!=='rest'){rides++;if(entry.type==='lesson-l'||entry.type==='lesson-b')lessons++;}
+  let rides=0,lessons=0,elapsed=0;
+  if(statsPeriod==='week'){
+    for(let i=0;i<7;i++){
+      const cd=new Date(currentWeekStart);cd.setDate(cd.getDate()+i);cd.setHours(0,0,0,0);
+      if(cd>today)continue;
+      elapsed++;
+      const key=dateKey(cd.getFullYear(),cd.getMonth(),cd.getDate());
+      const entry=logData[key];
+      if(entry&&entry.type&&entry.type!=='rest'){rides++;if(entry.type==='lesson-l'||entry.type==='lesson-o')lessons++;}
+    }
+  } else {
+    const dim=new Date(currentYear,currentMonth+1,0).getDate();
+    for(let d=1;d<=dim;d++){
+      const cd=new Date(currentYear,currentMonth,d);cd.setHours(0,0,0,0);
+      if(cd>today)continue;
+      elapsed++;
+      const key=dateKey(currentYear,currentMonth,d);
+      const entry=logData[key];
+      if(entry&&entry.type&&entry.type!=='rest'){rides++;if(entry.type==='lesson-l'||entry.type==='lesson-o')lessons++;}
+    }
   }
-  const elapsed=today.getMonth()===currentMonth&&today.getFullYear()===currentYear?today.getDate():dim;
   document.getElementById('stat-rides').textContent=rides;
   document.getElementById('stat-rest').textContent=Math.max(elapsed-rides,0);
   document.getElementById('stat-lessons').textContent=lessons;
@@ -852,11 +878,11 @@ function openLogModal(date){
   document.getElementById('modal-date-lbl').textContent=`${days[date.getDay()]}, ${months[date.getMonth()]} ${date.getDate()}, ${date.getFullYear()}`;
   document.getElementById('modal-notes').value=entry?entry.notes||'':'';
   document.querySelectorAll('#logModal .type-btn').forEach(b=>b.classList.remove('sel'));
-  if(entry&&entry.type){selectedType=entry.type;const types=['lesson-l','lesson-b','jump','flat','grid','ground','hack','darian','rest'];document.querySelectorAll('#logModal .type-btn').forEach((b,i)=>{if(types[i]===entry.type)b.classList.add('sel');});}
+  if(entry&&entry.type){selectedType=entry.type;const types=['lesson-l','lesson-o','jump','flat','grid','ground','hack','darian','rest'];document.querySelectorAll('#logModal .type-btn').forEach((b,i)=>{if(types[i]===entry.type)b.classList.add('sel');});}
   document.getElementById('logModal').classList.add('open');
 }
 function closeLogModal(){document.getElementById('logModal').classList.remove('open');}
-function selectType(type){selectedType=type;const types=['lesson-l','lesson-b','jump','flat','grid','ground','hack','darian','rest'];document.querySelectorAll('#logModal .type-btn').forEach((b,i)=>{b.classList.toggle('sel',types[i]===type);});}
+function selectType(type){selectedType=type;const types=['lesson-l','lesson-o','jump','flat','grid','ground','hack','darian','rest'];document.querySelectorAll('#logModal .type-btn').forEach((b,i)=>{b.classList.toggle('sel',types[i]===type);});}
 async function saveLogEntry(){
   if(!modalDate||!selectedType)return;
   const key=dateKey(modalDate.getFullYear(),modalDate.getMonth(),modalDate.getDate());
@@ -884,7 +910,7 @@ function openScheduleModal(date){
   document.getElementById('scheduleModal').classList.add('open');
 }
 function closeScheduleModal(){document.getElementById('scheduleModal').classList.remove('open');}
-function selectSchedType(type){selectedSchedType=type;const types=['lesson-l','lesson-b','jump','flat','grid','ground','hack','darian','rest'];document.querySelectorAll('.sched-btn').forEach((b,i)=>{b.classList.toggle('sel',types[i]===type);});}
+function selectSchedType(type){selectedSchedType=type;const types=['lesson-l','lesson-o','jump','flat','grid','ground','hack','darian','rest'];document.querySelectorAll('.sched-btn').forEach((b,i)=>{b.classList.toggle('sel',types[i]===type);});}
 async function saveScheduleEntry(){
   if(!scheduleDate||!selectedSchedType)return;
   const key=dateKey(scheduleDate.getFullYear(),scheduleDate.getMonth(),scheduleDate.getDate());
@@ -915,7 +941,7 @@ let currentLessonTrainer='';
 function addLesson(trainer){
   currentLessonTrainer=trainer;
   document.getElementById('lesson-modal-title').textContent=`Lesson with ${trainer}`;
-  document.getElementById('lesson-modal-sub').textContent='Winter Garden Equestrian';
+  document.getElementById('lesson-modal-sub').textContent=trainer==='Other'?'Add trainer name in notes':'Winter Garden Equestrian';
   document.getElementById('lesson-date').value='';
   document.getElementById('lesson-notes').value='';
   document.getElementById('lessonModal').classList.add('open');
