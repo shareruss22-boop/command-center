@@ -233,6 +233,10 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 .todo-urgent{font-family:'DM Mono',monospace;font-size:10px;padding:2px 8px;border-radius:10px;background:#F0E4C8;color:var(--hay-dark);margin-left:6px;vertical-align:middle}
 
 /* MODALS */
+.modal-lbl{font-size:12px;font-weight:600;color:var(--muted);margin-bottom:6px;font-family:'DM Mono',monospace;letter-spacing:0.08em;text-transform:uppercase}
+.modal-input{width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:10px;font-family:'Jost',sans-serif;font-size:15px;color:var(--ink);background:var(--cream);outline:none;margin-bottom:4px}
+.modal-input:focus{border-color:var(--forest-muted);background:var(--warm-white)}
+.modal-secondary{padding:13px 16px;background:none;border:1px solid var(--border);border-radius:10px;cursor:pointer;font-family:'Jost',sans-serif;font-size:13px;color:var(--muted)}
 .modal-overlay{position:fixed;inset:0;background:rgba(42,33,24,0.5);z-index:200;display:none;align-items:flex-end;justify-content:center}
 .modal-overlay.open{display:flex;animation:slideUp 0.25s ease}
 @keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
@@ -427,6 +431,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
           <button class="show-add-btn" onclick="addToShow('ocala',50)">+ $50</button>
           <button class="show-add-btn" onclick="addToShow('ocala',100)">+ $100</button>
           <button class="show-add-btn" onclick="addToShowCustom('ocala')">Custom</button>
+          <button class="show-add-btn" onclick="openCompleteShow('ocala')" style="border-color:var(--hay);color:var(--hay-dark)">✓ Complete</button>
         </div>
       </div>
       <div class="show-item" id="show-gohja">
@@ -446,6 +451,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
           <button class="show-add-btn" onclick="addToShow('gohja',50)">+ $50</button>
           <button class="show-add-btn" onclick="addToShow('gohja',150)">+ $150</button>
           <button class="show-add-btn" onclick="addToShowCustom('gohja')">Custom</button>
+          <button class="show-add-btn" onclick="openCompleteShow('gohja')" style="border-color:var(--hay);color:var(--hay-dark)">✓ Complete</button>
         </div>
       </div>
       <div class="info-box"><span>📋</span><span>Majestic Oaks Aug 18: $40 entry + $170 hauling + $80 trainer fee = $290 · LTC Sweet Dixie South Sep 18–30: $360 Airbnb + $23.96 shavings + $323 entries (3 classes) = $706.96 · Budget $750</span></div>
@@ -656,6 +662,41 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
     </div>
   </div>
 </div>
+<!-- COMPLETE SHOW MODAL -->
+<div class="modal-overlay" id="completeShowModal" onclick="if(event.target===this)closeCompleteShow()">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Mark Show Complete</div>
+    <div class="modal-lbl" id="complete-show-name-lbl"></div>
+    <div class="modal-lbl" style="margin-top:16px">Final Bill — Actual Cost ($)</div>
+    <input class="modal-input" id="complete-actual-cost" type="number" placeholder="e.g. 310.00">
+    <div class="modal-lbl" style="margin-top:12px">Notes (optional)</div>
+    <input class="modal-input" id="complete-notes" type="text" placeholder="e.g. placed 3rd, great experience">
+    <div class="modal-actions" style="margin-top:20px">
+      <button class="modal-save" onclick="saveCompleteShow()">Save & Archive</button>
+      <button class="modal-secondary" onclick="closeCompleteShow()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD NEW SHOW MODAL -->
+<div class="modal-overlay" id="addShowModal" onclick="if(event.target===this)closeAddShow()">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Add New Show</div>
+    <div class="modal-lbl">Show Name</div>
+    <input class="modal-input" id="new-show-name" type="text" placeholder="e.g. GOHJA Fall Show">
+    <div class="modal-lbl" style="margin-top:12px">Date & Location</div>
+    <input class="modal-input" id="new-show-date" type="text" placeholder="e.g. November 2026 · Clarcona Horse Park">
+    <div class="modal-lbl" style="margin-top:12px">Savings Target ($)</div>
+    <input class="modal-input" id="new-show-target" type="number" placeholder="e.g. 650">
+    <div class="modal-actions" style="margin-top:20px">
+      <button class="modal-save" onclick="saveNewShow()">Add Show</button>
+      <button class="modal-secondary" onclick="closeAddShow()">Cancel</button>
+    </div>
+  </div>
+</div>
+
 <div class="footer">Horse Hub · Jesper 🐴 · Winter Garden Equestrian · 2026</div>
 
 <script>
@@ -1000,6 +1041,157 @@ async function saveShowEdit(){
   syncMsg('show-sync');
 }
 
+// SHOW HISTORY
+let showHistory = [];
+let completingShow = null;
+
+function openCompleteShow(key){
+  completingShow = key;
+  const name = showMeta[key] ? showMeta[key].name : (key==='ocala'?'Schooling at Majestic Oaks':'LTC at Sweet Dixie South');
+  document.getElementById('complete-show-name-lbl').textContent = name;
+  document.getElementById('complete-actual-cost').value = '';
+  document.getElementById('complete-notes').value = '';
+  document.getElementById('completeShowModal').classList.add('open');
+}
+function closeCompleteShow(){ document.getElementById('completeShowModal').classList.remove('open'); }
+
+async function saveCompleteShow(){
+  if(!completingShow) return;
+  const actual = parseFloat(document.getElementById('complete-actual-cost').value);
+  if(isNaN(actual)) return;
+  const notes = document.getElementById('complete-notes').value.trim();
+  const key = completingShow;
+  const meta = showMeta[key] || {};
+  const saved = showData[key] || 0;
+  const target = showTargets[key] || 0;
+  const diff = actual - saved;
+
+  showHistory.push({
+    name: meta.name || (key==='ocala'?'Schooling at Majestic Oaks':'LTC at Sweet Dixie South'),
+    date: meta.date || '',
+    target,
+    saved,
+    actual,
+    diff,
+    notes,
+    completedOn: new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})
+  });
+
+  // Reset current show slot
+  showData[key] = 0;
+  showTargets[key] = 0;
+  showMeta[key] = {name:'', date:'', target:0};
+
+  // Hide the show item card
+  const card = document.getElementById('show-'+key);
+  if(card) card.style.display='none';
+
+  closeCompleteShow();
+  renderShowHistory();
+  checkAllShowsComplete();
+  await sbSet('show_history', showHistory);
+  await sbSet('show_savings', showData);
+  await sbSet('show_meta', showMeta);
+  syncMsg('show-sync');
+}
+
+function renderShowHistory(){
+  const list = document.getElementById('show-history-list');
+  const wrap = document.getElementById('show-history-wrap');
+  if(!showHistory.length){ wrap.style.display='none'; return; }
+  wrap.style.display='block';
+  list.innerHTML = '';
+  showHistory.slice().reverse().forEach(h => {
+    const over = h.diff > 0;
+    const exact = h.diff === 0;
+    const diffLabel = exact ? '✓ Exactly on budget' : over ? `$${h.diff.toFixed(0)} over budget` : `$${Math.abs(h.diff).toFixed(0)} under budget`;
+    const diffColor = exact ? 'var(--forest)' : over ? 'var(--rust)' : 'var(--forest)';
+    const card = document.createElement('div');
+    card.style.cssText='background:var(--warm-white);border:1px solid var(--border);border-radius:14px;padding:18px 20px;box-shadow:0 2px 8px var(--shadow)';
+    card.innerHTML=`
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px">
+        <div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:700;color:var(--earth)">${h.name}</div>
+          <div style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);margin-top:2px">${h.date}</div>
+        </div>
+        <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);text-align:right">Completed<br>${h.completedOn}</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:${h.notes?'12px':'0'}">
+        <div style="background:var(--cream);border-radius:8px;padding:10px;text-align:center">
+          <div style="font-family:'DM Mono',monospace;font-size:16px;font-weight:500;color:var(--forest)">$${h.saved.toFixed(0)}</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px">Saved</div>
+        </div>
+        <div style="background:var(--cream);border-radius:8px;padding:10px;text-align:center">
+          <div style="font-family:'DM Mono',monospace;font-size:16px;font-weight:500;color:var(--earth)">$${h.actual.toFixed(0)}</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px">Actual</div>
+        </div>
+        <div style="background:var(--cream);border-radius:8px;padding:10px;text-align:center">
+          <div style="font-family:'DM Mono',monospace;font-size:16px;font-weight:500;color:${diffColor}">${over?'+':''}$${Math.abs(h.diff).toFixed(0)}</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px">${over?'Over':'Under'}</div>
+        </div>
+      </div>
+      ${h.notes?`<div style="font-size:13px;color:var(--muted);font-style:italic;border-top:1px dashed var(--border);padding-top:10px">${h.notes}</div>`:''}
+    `;
+    list.appendChild(card);
+  });
+}
+
+function checkAllShowsComplete(){
+  const ocalaHidden = document.getElementById('show-ocala')?.style.display==='none';
+  const gohjaHidden = document.getElementById('show-gohja')?.style.display==='none';
+  const addBtn = document.getElementById('add-show-btn');
+  if((ocalaHidden || !document.getElementById('show-ocala')) && (gohjaHidden || !document.getElementById('show-gohja'))){
+    if(addBtn) addBtn.style.display='block';
+  }
+  if(ocalaHidden) if(addBtn) addBtn.style.display='block';
+  if(gohjaHidden) if(addBtn) addBtn.style.display='block';
+}
+
+async function loadShowHistory(){
+  const h = await sbGet('show_history');
+  if(h && Array.isArray(h)) showHistory = h;
+  renderShowHistory();
+}
+
+// ADD NEW SHOW
+function openAddShow(){
+  document.getElementById('new-show-name').value='';
+  document.getElementById('new-show-date').value='';
+  document.getElementById('new-show-target').value='';
+  document.getElementById('addShowModal').classList.add('open');
+}
+function closeAddShow(){ document.getElementById('addShowModal').classList.remove('open'); }
+async function saveNewShow(){
+  const name = document.getElementById('new-show-name').value.trim();
+  const date = document.getElementById('new-show-date').value.trim();
+  const target = parseFloat(document.getElementById('new-show-target').value);
+  if(!name || isNaN(target)) return;
+
+  // Find which slot is empty and reuse it, or use the hidden one
+  let slot = null;
+  const ocala = document.getElementById('show-ocala');
+  const gohja = document.getElementById('show-gohja');
+  if(ocala && ocala.style.display==='none') slot='ocala';
+  else if(gohja && gohja.style.display==='none') slot='gohja';
+  if(!slot){ closeAddShow(); return; }
+
+  showMeta[slot] = {name, date, target};
+  showData[slot] = 0;
+  showTargets[slot] = target;
+  applyShowMeta();
+
+  const card = document.getElementById('show-'+slot);
+  if(card) card.style.display='';
+
+  const addBtn = document.getElementById('add-show-btn');
+  if(addBtn) addBtn.style.display='none';
+
+  closeAddShow();
+  await sbSet('show_meta', showMeta);
+  await sbSet('show_savings', showData);
+  syncMsg('show-sync');
+}
+
 // SHOW SAVINGS
 const showData={ocala:0,gohja:150};const showTargets={ocala:290,gohja:750};
 function updateShowUI(){['ocala','gohja'].forEach(k=>{const s=showData[k];const t=showTargets[k];const pct=Math.min((s/t)*100,100);document.getElementById(k+'-bar').style.width=pct+'%';document.getElementById(k+'-saved').textContent='$'+s.toFixed(0)+' saved';const r=Math.max(t-s,0);document.getElementById(k+'-remaining').textContent=r>0?'$'+r.toFixed(0)+' to go':'✅ Fully funded!';});}
@@ -1124,6 +1316,7 @@ loadProfile();
 loadFeed();
 loadLog();
 loadShowSavings();
+loadShowHistory();
 loadDeworm();
 loadVetEntries();
 loadTodo();
