@@ -413,11 +413,11 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
       <div class="show-item" id="show-ocala">
         <div class="show-item-header">
           <div>
-            <div class="show-item-name" id="ocala-name">Ocala Schooling Trip</div>
-            <div class="show-item-date" id="ocala-date">August 2026 · Majestic Oaks</div>
+            <div class="show-item-name" id="ocala-name">Schooling at Majestic Oaks</div>
+            <div class="show-item-date" id="ocala-date">August 18, 2026 · Majestic Oaks</div>
           </div>
           <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px">
-            <div class="show-item-target"><span id="ocala-target-lbl">$260</span><small>target</small></div>
+            <div class="show-item-target"><span id="ocala-target-lbl">$290</span><small>target</small></div>
             <button onclick="openShowEdit('ocala')" style="background:none;border:none;cursor:pointer;font-size:13px;opacity:0.4;transition:opacity 0.2s" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.4">✏️</button>
           </div>
         </div>
@@ -432,11 +432,11 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
       <div class="show-item" id="show-gohja">
         <div class="show-item-header">
           <div>
-            <div class="show-item-name" id="gohja-name">GOHJA Show</div>
-            <div class="show-item-date" id="gohja-date">November 2026 · Clarcona Horse Park, Apopka</div>
+            <div class="show-item-name" id="gohja-name">LTC at Sweet Dixie South</div>
+            <div class="show-item-date" id="gohja-date">Sep 18–30, 2026 · Sweet Dixie South</div>
           </div>
           <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px">
-            <div class="show-item-target"><span id="gohja-target-lbl">$650</span><small>target</small></div>
+            <div class="show-item-target"><span id="gohja-target-lbl">$750</span><small>target</small></div>
             <button onclick="openShowEdit('gohja')" style="background:none;border:none;cursor:pointer;font-size:13px;opacity:0.4;transition:opacity 0.2s" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.4">✏️</button>
           </div>
         </div>
@@ -448,7 +448,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
           <button class="show-add-btn" onclick="addToShowCustom('gohja')">Custom</button>
         </div>
       </div>
-      <div class="info-box"><span>📋</span><span>GOHJA: $22/entry × 4 classes + $50 office fee + $40 stall + $15 show day membership + $100 travel + $160 trainer fee · Budget padded to $650</span></div>
+      <div class="info-box"><span>📋</span><span>Majestic Oaks Aug 18: $40 entry + $170 hauling + $80 trainer fee = $290 · LTC Sweet Dixie South Sep 18–30: $360 Airbnb + $23.96 shavings + $323 entries (3 classes) = $706.96 · Budget $750</span></div>
     </div>
   </div>
 </div>
@@ -1001,7 +1001,7 @@ async function saveShowEdit(){
 }
 
 // SHOW SAVINGS
-const showData={ocala:0,gohja:150};const showTargets={ocala:260,gohja:650};
+const showData={ocala:0,gohja:150};const showTargets={ocala:290,gohja:750};
 function updateShowUI(){['ocala','gohja'].forEach(k=>{const s=showData[k];const t=showTargets[k];const pct=Math.min((s/t)*100,100);document.getElementById(k+'-bar').style.width=pct+'%';document.getElementById(k+'-saved').textContent='$'+s.toFixed(0)+' saved';const r=Math.max(t-s,0);document.getElementById(k+'-remaining').textContent=r>0?'$'+r.toFixed(0)+' to go':'✅ Fully funded!';});}
 async function loadShowSavings(){const s=await sbGet('show_savings');if(s){showData.ocala=s.ocala||0;showData.gohja=s.gohja||150;}await loadShowMeta();updateShowUI();}
 async function saveShowSavings(){await sbSet('show_savings',showData);syncMsg('show-sync');}
