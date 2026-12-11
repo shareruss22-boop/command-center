@@ -304,46 +304,44 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 <!-- FINANCE -->
 <div class="page" id="finance">
   <button class="back-btn" onclick="showPage('home')">← Back to Home</button>
-  <div class="page-header"><div class="page-eyebrow">June 2026</div><h2 class="page-title">💰 Personal <em>Finance</em></h2></div>
+  <div class="page-header"><div class="page-eyebrow">Updated Dec 2026 · DIY stall from Feb 1</div><h2 class="page-title">💰 Personal <em>Finance</em></h2></div>
   <div class="content">
     <div class="section">
       <div class="section-label">Income</div>
       <div class="income-card">
-        <div class="income-row"><div class="income-lbl">Monthly Income</div><div class="income-amt">$4,216</div></div>
+        <div class="income-row"><div class="income-lbl">Monthly Income <small style="font-weight:400;opacity:.75">($1,700 paychecks + $250 Nicole)</small></div><div class="income-amt">$3,933</div></div>
         <div class="stacked-bar">
-          <div class="bar-seg" style="width:29.2%;background:var(--hay)"></div>
-          <div class="bar-seg" style="width:26.8%;background:var(--forest-muted)"></div>
-          <div class="bar-seg" style="width:16%;background:var(--hay-light)"></div>
-          <div class="bar-seg" style="width:15.4%;background:#D6E8D6"></div>
-          <div class="bar-seg" style="width:12.6%;background:#E2DAD0"></div>
+          <div class="bar-seg" style="width:35.9%;background:var(--hay)"></div>
+          <div class="bar-seg" style="width:35.9%;background:var(--forest-muted)"></div>
+          <div class="bar-seg" style="width:15.4%;background:var(--hay-light)"></div>
+          <div class="bar-seg" style="width:7.6%;background:#D6E8D6"></div>
+          <div class="bar-seg" style="width:5.2%;background:#E2DAD0"></div>
         </div>
         <div class="bar-legend">
-          <div class="legend-item"><div class="legend-dot" style="background:var(--hay)"></div>Fixed ($1,231)</div>
-          <div class="legend-item"><div class="legend-dot" style="background:var(--forest-muted)"></div>Horse ($1,130)</div>
-          <div class="legend-item"><div class="legend-dot" style="background:var(--hay-light)"></div>Flexible ($675)</div>
-          <div class="legend-item"><div class="legend-dot" style="background:#D6E8D6"></div>Savings ($650)</div>
-          <div class="legend-item"><div class="legend-dot" style="background:#E2DAD0"></div>Buffer (~$530)</div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--hay)"></div>Fixed ($1,413)</div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--forest-muted)"></div>Horse ($1,411)</div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--hay-light)"></div>Spending ($605)</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#D6E8D6"></div>Savings ($300)</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#E2DAD0"></div>Buffer (~$200)</div>
         </div>
       </div>
     </div>
     <div class="section"><div class="section-label">Fixed Monthly Expenses</div><div class="card"><div class="budget-list" id="fixed-list"></div><button class="add-line-btn" onclick="addLine('fixed-list','fixed-total')"><span class="plus">+</span> Add expense</button><div class="total-row"><span class="total-label">Total Fixed</span><span class="total-val" id="fixed-total">$0.00</span></div></div></div>
     <div class="section"><div class="section-label">Horse Budget · Monthly</div><div class="card"><div class="budget-list" id="horse-list"></div><button class="add-line-btn" onclick="addLine('horse-list','horse-total')"><span class="plus">+</span> Add item</button><div class="total-row"><span class="total-label">Horse Total</span><span class="total-val" id="horse-total">$0.00</span></div></div></div>
 
-    <div class="section"><div class="section-label">Flexible Spending</div><div class="card"><div class="budget-list" id="flex-list"></div><button class="add-line-btn" onclick="addLine('flex-list','flex-total')"><span class="plus">+</span> Add category</button><div class="total-row"><span class="total-label">Total Flexible</span><span class="total-val" id="flex-total">$0.00</span></div></div></div>
+    <div class="section"><div class="section-label">Spending Money · Limit $675</div><div class="card"><div class="budget-list" id="flex-list"></div><button class="add-line-btn" onclick="addLine('flex-list','flex-total')"><span class="plus">+</span> Add category</button><div class="total-row"><span class="total-label">Total Spending</span><span class="total-val" id="flex-total">$0.00</span></div></div></div>
     <div class="section">
       <div class="section-label">Savings & Goals</div>
       <div class="card">
         <div class="savings-grid">
-          <div class="savings-item"><div class="savings-icon">✈️</div><div class="savings-name">Vacation Fund</div><div class="savings-amt">$200/mo</div><div class="savings-note">~$2,400/year</div></div>
-          <div class="savings-item"><div class="savings-icon">💳</div><div class="savings-name">CC Buffer</div><div class="savings-amt">$150/mo</div></div>
-          <div class="savings-item"><div class="savings-icon">📈</div><div class="savings-name">Marcus HYSA</div><div class="savings-amt">$150/mo</div><div class="savings-note">~4.4% APY</div></div>
-          <div class="savings-item"><div class="savings-icon">🏆</div><div class="savings-name">Horse Shows</div><div class="savings-amt">$150/mo</div><div class="savings-note">~$1,800/year</div></div>
+          <div class="savings-item"><div class="savings-icon">🏦</div><div class="savings-name">Savings (PNC)</div><div class="savings-amt">$300/mo</div><div class="savings-note">Covers The Residences ($576/quarter)</div></div>
+          <div class="savings-item"><div class="savings-icon">💳</div><div class="savings-name">After card payoff</div><div class="savings-amt">+$325/mo</div><div class="savings-note">From April 2027 → ~$625/mo</div></div>
         </div>
-        <div class="total-row"><span class="total-label">Total Savings & Goals</span><span class="total-val">$650.00</span></div>
+        <div class="total-row"><span class="total-label">Total Savings & Goals</span><span class="total-val">$300.00</span></div>
       </div>
     </div>
-    <div class="callout callout-green"><div class="callout-text green"><strong>Monthly Buffer</strong>After all expenses, horse, flexible & savings</div><div class="callout-amount green">~$530<small>/ month</small></div></div>
-    <div class="callout callout-moon"><div class="callout-text moon"><strong>Annual Savings & Goals</strong>Vacation + HYSA + shows + CC buffer</div><div class="callout-amount moon">~$7,800<small>/ year</small></div></div>
+    <div class="callout callout-green"><div class="callout-text green"><strong>Monthly Buffer</strong>Feb–Mar while paying off the card · ~$523 from April</div><div class="callout-amount green">~$200<small>/ month</small></div></div>
+    <div class="callout callout-moon"><div class="callout-text moon"><strong>Annual Savings</strong>$300/mo now · more once the card is paid off</div><div class="callout-amount moon">~$3,600<small>/ year</small></div></div>
   </div>
   <div class="footer">Shariti's Command Center · 🌙</div>
 </div>
@@ -512,13 +510,18 @@ function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.
 
 // BUDGET
 function recalcTotal(tid){const el=document.getElementById(tid);if(!el)return;const card=el.closest('.card')||el.parentElement;let s=0;card.querySelectorAll('.budget-amount-input').forEach(i=>{s+=parseFloat(i.value)||0;});el.textContent='$'+s.toFixed(2);}
-function makeLine(label,amount,note,tid){const line=document.createElement('div');line.className='budget-line';line.innerHTML=`<div class="budget-label-wrap"><input class="budget-label-input" type="text" value="${label}" placeholder="Expense name"><input class="budget-note-input" type="text" value="${note||''}" placeholder="Note (optional)"></div><input class="budget-amount-input" type="number" step="0.01" value="${amount}" placeholder="0.00"><button class="delete-btn">×</button>`;line.querySelector('.budget-amount-input').addEventListener('input',()=>recalcTotal(tid));line.querySelector('.delete-btn').addEventListener('click',()=>{line.remove();recalcTotal(tid);});return line;}
-function addLine(lid,tid){const list=document.getElementById(lid);const line=makeLine('',0,'',tid);list.appendChild(line);line.querySelector('.budget-label-input').focus();}
+function makeLine(label,amount,note,tid){const line=document.createElement('div');line.className='budget-line';line.innerHTML=`<div class="budget-label-wrap"><input class="budget-label-input" type="text" value="${label}" placeholder="Expense name"><input class="budget-note-input" type="text" value="${note||''}" placeholder="Note (optional)"></div><input class="budget-amount-input" type="number" step="0.01" value="${amount}" placeholder="0.00"><button class="delete-btn">×</button>`;line.querySelector('.budget-amount-input').addEventListener('input',()=>{recalcTotal(tid);scheduleBudgetSave();});line.querySelectorAll('.budget-label-input,.budget-note-input').forEach(i=>i.addEventListener('input',scheduleBudgetSave));line.querySelector('.delete-btn').addEventListener('click',()=>{line.remove();recalcTotal(tid);scheduleBudgetSave();});return line;}
+function addLine(lid,tid){const list=document.getElementById(lid);const line=makeLine('',0,'',tid);list.appendChild(line);line.querySelector('.budget-label-input').focus();scheduleBudgetSave();}
+const BUDGET_LISTS=[['fixed-list','fixed-total'],['horse-list','horse-total'],['flex-list','flex-total']];
+let budgetSaveTimer=null;
+function scheduleBudgetSave(){clearTimeout(budgetSaveTimer);budgetSaveTimer=setTimeout(saveBudgets,600);}
+async function saveBudgets(){const data={};BUDGET_LISTS.forEach(([lid])=>{data[lid]=Array.from(document.querySelectorAll('#'+lid+' .budget-line')).map(l=>[l.querySelector('.budget-label-input').value,parseFloat(l.querySelector('.budget-amount-input').value)||0,l.querySelector('.budget-note-input').value]);});await sbSet('budget_lists',data);}
+async function loadBudgets(){const saved=await sbGet('budget_lists');if(!saved)return;BUDGET_LISTS.forEach(([lid,tid])=>{if(!Array.isArray(saved[lid]))return;const list=document.getElementById(lid);list.innerHTML='';saved[lid].forEach(([l,a,n])=>list.appendChild(makeLine(l,a,n||'',tid)));recalcTotal(tid);});}
 function populate(lid,tid,items){const list=document.getElementById(lid);items.forEach(([l,a,n])=>list.appendChild(makeLine(l,a,n||'',tid)));recalcTotal(tid);}
 
-populate('fixed-list','fixed-total',[['Auto payment',667,'JP Morgan Chase'],['Auto insurance · Progressive',143,'Renews Nov 16, 2026'],['Student loans',99,''],['Taxes',100,''],['Phone · Mint Mobile',43.13,'$129.39 every 3 months'],['Tolls',120,''],['Apple Music',10.99,''],['Apple TV',12.99,'Cancel end of F1 season'],['iCloud',9.99,''],['Monarch Budget',14.99,''],['Wyze Cam Plus',9.99,'']]);
-populate('horse-list','horse-total',[['Lease / board',500,'Includes board · Jesper'],['Farrier',50,'Every 5 weeks averaged'],['Extra hay',50,'Supplement to barn hay'],['Vet (averaged)',40,'Billed as incurred'],['Laken · 6 lessons',300,'$50/lesson'],['Brooke · 2 lessons',190,'$95/lesson']]);
-populate('flex-list','flex-total',[['Groceries',300,''],['Dining & Bars',150,''],['Shopping',150,''],['Horse miscellaneous',75,'Tack, supplies, extras']]);
+populate('fixed-list','fixed-total',[['Auto payment',666.42,'JP Morgan Chase'],['Credit card · Capital One',325,'$150/paycheck · pay off before April 2027 promo ends'],['Tolls · SunPass',150,''],['Student loans',99.64,'Auto-debit'],['Phone · Mint Mobile',43.13,'$129.39 every 3 months'],['Pest Patrol',25,'$50 every other month'],['Claude',20,'+ tax'],['Amazon Prime',14.99,'+ tax'],['Monarch',14.99,'+ tax'],['Peacock Premium',12.99,'+ tax · keep one streaming service?'],['Apple Music',11.99,'+ tax'],['iCloud+ 2 TB',9.99,''],['Paramount+',8.99,'Billed through Amazon'],['Wyze Cam Plus',8.99,'+ tax']]);
+populate('horse-list','horse-total',[['DIY stall board',625,'From Feb 1 (includes $50 increase)'],['Lessons',325,'1/week @ $75'],['Hay',286,'14 bales @ $20.43 · local'],['Vet (averaged)',70,'On credit card · pay off same month'],['Balancer, Redmond, shavings',55,''],['Farrier',50,'']]);
+populate('flex-list','flex-total',[['Groceries',175,'Marcos usually pays · could drop to $75'],['Household & pets',125,'Amazon · dog food, household, fly spray'],['Food out & coffee',120,''],['Fun shopping',75,'Ross, TJ Maxx, Five Below, Ollie\'s'],['Riding gear',50,'eBay · rolls over'],['Personal care',40,'Dollar Tree · list only'],['Gas & misc',20,'']]);
 
 // VIEW TOGGLE
 let calView='week'; // 'week' or 'month'
@@ -846,7 +849,7 @@ checkPinUnlocked();
 
 // INIT
 initWeek();
-loadLog();
+loadLog();loadBudgets();
 loadShowSavings();
 loadChecklist();
 loadTherapy();
